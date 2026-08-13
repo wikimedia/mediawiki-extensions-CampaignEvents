@@ -12,11 +12,19 @@ use MediaWiki\Extension\CampaignEvents\EventContribution\EventContribution;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionComputeMetrics;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\MainConfigNames;
+use MediaWiki\Page\ExistingPageRecord;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageIdentityValue;
+use MediaWiki\Page\PageRecord;
+use MediaWiki\Page\PageStore;
+use MediaWiki\Page\ParserOutputAccess;
+use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
+use MediaWiki\Status\Status;
 use MediaWiki\Title\TitleFormatter;
+use MediaWiki\Title\TitleValue;
 use MediaWikiIntegrationTestCase;
 use PHPUnit\Framework\MockObject\MockObject;
 
@@ -30,9 +38,8 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 	private function getComputeMetrics(
 		RevisionLookup $revisionLookup,
 		TitleFormatter $titleFormatter,
+		array $linkCountsByRevID = [],
 	): EventContributionComputeMetrics {
-		$this->setService( 'TitleFormatter', $titleFormatter );
-
 		$centralUserLookup = $this->createMock( CampaignsCentralUserLookup::class );
 		$centralUserLookup->method( 'getUserName' )->willReturn( 'Test username' );
 
@@ -40,8 +47,44 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		$this->setService( 'RevisionLookup', $revisionLookup );
 		$this->setService( 'TitleFormatter', $titleFormatter );
 		$this->setService( CampaignsCentralUserLookup::SERVICE_NAME, $centralUserLookup );
+		// Mocked so that the test doesn't need actual pages and revisions. This also keeps the real
+		// PageStore from using the TitleFormatter mock above for its LinkCache lookups.
+		$this->setService( 'PageStore', $this->getMockPageStore() );
+		$this->setService( 'ParserOutputAccess', $this->getMockParserOutputAccess( $linkCountsByRevID ) );
 
 		return CampaignEventsServices::getEventContributionComputeMetrics();
+	}
+
+	private function getMockPageStore(): PageStore {
+		$pageStore = $this->createMock( PageStore::class );
+		$pageStore->method( 'getPageByReference' )
+			->willReturn( $this->createMock( ExistingPageRecord::class ) );
+		return $pageStore;
+	}
+
+	/**
+	 * @param array<int,int> $linkCountsByRevID Number of local links that the ParserOutput of each
+	 *  revision should have, keyed by revision ID.
+	 */
+	private function getMockParserOutputAccess( array $linkCountsByRevID ): ParserOutputAccess {
+		$parserOutputAccess = $this->createMock( ParserOutputAccess::class );
+		$parserOutputAccess->method( 'getParserOutput' )->willReturnCallback(
+			static function (
+				PageRecord $page,
+				ParserOptions $parserOptions,
+				?RevisionRecord $revision = null,
+				$options = []
+			) use ( $linkCountsByRevID ): Status {
+				$parserOutput = new ParserOutput();
+				$linkCount = $revision ? ( $linkCountsByRevID[$revision->getId()] ?? 0 ) : 0;
+				for ( $i = 1; $i <= $linkCount; $i++ ) {
+					// Pass an explicit page ID to avoid a database lookup.
+					$parserOutput->addLink( new TitleValue( NS_MAIN, "Link $i" ), $i );
+				}
+				return Status::newGood( $parserOutput );
+			}
+		);
+		return $parserOutputAccess;
 	}
 
 	/**
@@ -55,6 +98,7 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		int $expectedBytesDelta,
 		int $expectedEditedType,
 		int $expectedLinksDelta,
+		array $linkCountsByRevID = [],
 		bool $shouldThrow = false,
 		string $expectedExceptionMessage = ''
 	) {
@@ -85,7 +129,7 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		$titleFormatter = $this->createMock( TitleFormatter::class );
 		// Mocking needed because there is no return type declaration on `getPrefixedText`.
 		$titleFormatter->method( 'getPrefixedText' )->willReturn( 'Some string' );
-		$computeMetrics = $this->getComputeMetrics( $revisionLookup, $titleFormatter );
+		$computeMetrics = $this->getComputeMetrics( $revisionLookup, $titleFormatter, $linkCountsByRevID );
 		$result = $computeMetrics->computeEventContribution(
 			$revisionId,
 			123,
@@ -110,6 +154,7 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				'expectedBytesDelta' => 0,
 				'expectedEditedType' => 0,
 				'expectedLinksDelta' => 0,
+				'linkCountsByRevID' => [],
 				'shouldThrow' => true,
 				'expectedExceptionMessage' => 'Revision 123 not found'
 			],
@@ -122,8 +167,20 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				'expectedBytesDelta' => 200,
 				// edited (has parent)
 				'expectedEditedType' => 0,
-				// parser error returns 0
-				'expectedLinksDelta' => 0
+				// 5 - 2
+				'expectedLinksDelta' => 3,
+				'linkCountsByRevID' => [ 123 => 5, 122 => 2 ]
+			],
+			'Links removed' => [
+				'revisionId' => 123,
+				'parentId' => 122,
+				'revisionSize' => 1000,
+				'parentSize' => 800,
+				'expectedBytesDelta' => 200,
+				'expectedEditedType' => 0,
+				// 1 - 4
+				'expectedLinksDelta' => -3,
+				'linkCountsByRevID' => [ 123 => 1, 122 => 4 ]
 			],
 			'Valid revision without parent (creation)' => [
 				'revisionId' => 123,
@@ -134,8 +191,9 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				'expectedBytesDelta' => 1000,
 				// created (no parent)
 				'expectedEditedType' => 1,
-				// parser error returns 0
-				'expectedLinksDelta' => 0
+				// 2 - 0 (no parent revision)
+				'expectedLinksDelta' => 2,
+				'linkCountsByRevID' => [ 123 => 2 ]
 			],
 			'Bytes delta negative (content removed)' => [
 				'revisionId' => 123,
@@ -146,7 +204,6 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				'expectedBytesDelta' => -300,
 				// edited
 				'expectedEditedType' => 0,
-				// parser error returns 0
 				'expectedLinksDelta' => 0
 			],
 			'No content in revision' => [
@@ -158,7 +215,6 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				'expectedBytesDelta' => 0,
 				// edited
 				'expectedEditedType' => 0,
-				// parser error returns 0
 				'expectedLinksDelta' => 0
 			]
 		];
@@ -174,6 +230,7 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 				$data['expectedBytesDelta'],
 				$data['expectedEditedType'],
 				$data['expectedLinksDelta'],
+				$data['linkCountsByRevID'] ?? [],
 				$data['shouldThrow'] ?? false,
 				$data['expectedExceptionMessage'] ?? ''
 			];

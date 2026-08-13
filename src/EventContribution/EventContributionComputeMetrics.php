@@ -9,10 +9,11 @@ use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CentralUser;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CentralUserNotFoundException;
 use MediaWiki\Extension\CampaignEvents\MWEntity\HiddenCentralUserException;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Page\PageLookup;
+use MediaWiki\Page\ParserOutputAccess;
 use MediaWiki\Parser\ParserOptions;
+use MediaWiki\Parser\ParserOutput;
 use MediaWiki\Parser\ParserOutputLinkTypes;
-use MediaWiki\Revision\RevisionAccessException;
 use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
 use MediaWiki\Title\TitleFormatter;
@@ -29,6 +30,8 @@ class EventContributionComputeMetrics {
 		private readonly RevisionLookup $revisionLookup,
 		private readonly TitleFormatter $titleFormatter,
 		private readonly CampaignsCentralUserLookup $centralUserLookup,
+		private readonly ParserOutputAccess $parserOutputAccess,
+		private readonly PageLookup $pageLookup,
 	) {
 	}
 
@@ -69,7 +72,12 @@ class EventContributionComputeMetrics {
 		// 0 = edited, 1 = created
 		$editedType = $parentRevision ? 0 : 1;
 
-		$linksDelta = $this->getInternalLinksDelta( $currentRevision, $parentRevision );
+		$currentParserOutput = $this->renderRevisionToParserOutput( $currentRevision );
+		$parentParserOutput = $parentRevision
+			? $this->renderRevisionToParserOutput( $parentRevision )
+			: null;
+
+		$linksDelta = $this->getInternalLinksDelta( $currentParserOutput, $parentParserOutput );
 
 		// Get page information
 		$page = $currentRevision->getPage();
@@ -98,56 +106,45 @@ class EventContributionComputeMetrics {
 	}
 
 	/**
-	 * Calculate the difference in internal links between revisions
-	 *
-	 * @return int Positive for added links, negative for removed links
+	 * Render a revision via ParserOutputAccess. Returns null when the page can't be looked up,
+	 * or when the parse fails.
 	 */
-	private function getInternalLinksDelta(
-		RevisionRecord $currentRevision,
-		?RevisionRecord $parentRevision
-	): int {
-		$currentLinks = $this->countInternalLinksInRevision( $currentRevision );
-		$parentLinks = $parentRevision ? $this->countInternalLinksInRevision( $parentRevision ) : 0;
+	private function renderRevisionToParserOutput( RevisionRecord $revision ): ?ParserOutput {
+		$page = $this->pageLookup->getPageByReference( $revision->getPage() );
+		if ( !$page ) {
+			return null;
+		}
 
-		return $currentLinks - $parentLinks;
-	}
-
-	/**
-	 * Count internal links in a revision using ParserOutput metadata
-	 */
-	private function countInternalLinksInRevision( RevisionRecord $revision ): int {
-		// Create parser options for canonical parsing
 		$parserOptions = ParserOptions::newFromAnon();
 		$parserOptions->setRenderReason( 'EventContributionComputeMetrics' );
 
-		// Get the rendered revision to access ParserOutput
-		$services = MediaWikiServices::getInstance();
-		$revisionRenderer = $services->getRevisionRenderer();
-
-		try {
-			$renderedRevision = $revisionRenderer->getRenderedRevision(
-				$revision,
-				$parserOptions,
-				null,
-				[
-					'audience' => RevisionRecord::RAW
-				]
-			);
-		} catch ( RevisionAccessException ) {
-			// If there's any error in parsing, return 0
-			// This could happen if the revision is deleted or inaccessible
-			return 0;
+		$status = $this->parserOutputAccess->getParserOutput(
+			$page,
+			$parserOptions,
+			$revision,
+			// Match the previous RevisionRecord::RAW audience, so that links in deleted
+			// revisions are still counted.
+			[ ParserOutputAccess::OPT_NO_AUDIENCE_CHECK => true ]
+		);
+		if ( !$status->isOK() ) {
+			return null;
 		}
+		return $status->getValue();
+	}
 
-		if ( !$renderedRevision ) {
-			return 0;
-		}
-
-		// Get ParserOutput with metadata only
-		$parserOutput = $renderedRevision->getRevisionParserOutput( [ 'generate-html' => false ] );
-
-		$localLinks = $parserOutput->getLinkList( ParserOutputLinkTypes::LOCAL );
-
-		return count( $localLinks );
+	/**
+	 * @return int Positive for added links, negative for removed links
+	 */
+	private function getInternalLinksDelta(
+		?ParserOutput $currentParserOutput,
+		?ParserOutput $parentParserOutput
+	): int {
+		$current = $currentParserOutput
+			? count( $currentParserOutput->getLinkList( ParserOutputLinkTypes::LOCAL ) )
+			: 0;
+		$parent = $parentParserOutput
+			? count( $parentParserOutput->getLinkList( ParserOutputLinkTypes::LOCAL ) )
+			: 0;
+		return $current - $parent;
 	}
 }

@@ -542,6 +542,8 @@ return [
 			$services->getRevisionLookup(),
 			$services->getTitleFormatter(),
 			$services->get( CampaignsCentralUserLookup::SERVICE_NAME ),
+			$services->getParserOutputAccess(),
+			$services->getPageStore(),
 		);
 	},
 	EventContributionValidator::SERVICE_NAME => static function (
