@@ -9,6 +9,7 @@ use MediaWiki\Extension\CampaignEvents\EventContribution\EventContribution;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionComputeMetrics;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionJob;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionStore;
+use MediaWiki\WikiMap\WikiMap;
 use MediaWikiIntegrationTestCase;
 
 /**
@@ -42,7 +43,6 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 					'eventId' => 123,
 					'revisionId' => 456,
 					'userId' => 789,
-					'wiki' => 'enwiki',
 				],
 				'shouldThrow' => false
 			],
@@ -50,7 +50,6 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 				'params' => [
 					'revisionId' => 456,
 					'userId' => 789,
-					'wiki' => 'enwiki',
 				],
 				'shouldThrow' => true,
 				'expectedExceptionMessage' => 'Missing parameters: eventId'
@@ -59,7 +58,6 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 				'params' => [
 					'eventId' => 123,
 					'userId' => 789,
-					'wiki' => 'enwiki',
 				],
 				'shouldThrow' => true,
 				'expectedExceptionMessage' => 'Missing parameters: revisionId'
@@ -68,24 +66,14 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 				'params' => [
 					'eventId' => 123,
 					'revisionId' => 456,
-					'wiki' => 'enwiki',
 				],
 				'shouldThrow' => true,
 				'expectedExceptionMessage' => 'Missing parameters: userId'
 			],
-			'Missing wiki' => [
-				'params' => [
-					'eventId' => 123,
-					'revisionId' => 456,
-					'userId' => 789,
-				],
-				'shouldThrow' => true,
-				'expectedExceptionMessage' => 'Missing parameters: wiki'
-			],
 			'Missing all parameters' => [
 				'params' => [],
 				'shouldThrow' => true,
-				'expectedExceptionMessage' => 'Missing parameters: eventId, revisionId, userId, wiki'
+				'expectedExceptionMessage' => 'Missing parameters: eventId, revisionId, userId'
 			]
 		];
 
@@ -112,11 +100,12 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 		$pageID = 123456;
 		$pagePrefixedText = 'Test page';
 		$userName = 'Some user';
+		$wikiID = WikiMap::getCurrentWikiId();
 		$expectedContribution = new EventContribution(
 			$params['eventId'],
 			$params['userId'],
 			$userName,
-			$params['wiki'],
+			$wikiID,
 			$pagePrefixedText,
 			$pageID,
 			$params['revisionId'],
@@ -135,7 +124,6 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 				$params['revisionId'],
 				$params['eventId'],
 				$params['userId'],
-				$params['wiki']
 			)
 			->willReturn( $expectedContribution );
 		$this->setService( EventContributionComputeMetrics::SERVICE_NAME, $computeMetrics );
@@ -160,7 +148,7 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $params['eventId'], $savedContribution->getEventId() );
 		$this->assertEquals( $params['userId'], $savedContribution->getUserId() );
 		$this->assertEquals( $userName, $savedContribution->getUserName() );
-		$this->assertEquals( $params['wiki'], $savedContribution->getWiki() );
+		$this->assertEquals( $wikiID, $savedContribution->getWiki() );
 		$this->assertEquals( $pageID, $savedContribution->getPageId() );
 		$this->assertEquals( $pagePrefixedText, $savedContribution->getPagePrefixedtext() );
 		$this->assertEquals( $params['revisionId'], $savedContribution->getRevisionId() );
@@ -181,7 +169,6 @@ class EventContributionJobTest extends MediaWikiIntegrationTestCase {
 			'eventId' => 123,
 			'revisionId' => 456,
 			'userId' => 789,
-			'wiki' => 'enwiki',
 		];
 
 		$editMetrics = [

@@ -40,7 +40,7 @@ class EventContributionComputeMetricsDatabaseTest extends MediaWikiIntegrationTe
 		$firstRevID = $page->getLatest();
 
 		$computeMetrics = CampaignEventsServices::getEventContributionComputeMetrics();
-		$firstContrib = $computeMetrics->computeEventContribution( $firstRevID, $eventID, $userID, $wikiID );
+		$firstContrib = $computeMetrics->computeEventContribution( $firstRevID, $eventID, $userID );
 		$this->assertEquals(
 			new EventContribution(
 				$eventID,
@@ -66,7 +66,7 @@ class EventContributionComputeMetricsDatabaseTest extends MediaWikiIntegrationTe
 		$secondLinksDelta = 1 - $firstLinksDelta;
 		$this->editPage( $page, $newText );
 		$secondRevID = $page->getLatest();
-		$secondContrib = $computeMetrics->computeEventContribution( $secondRevID, $eventID, $userID, $wikiID );
+		$secondContrib = $computeMetrics->computeEventContribution( $secondRevID, $eventID, $userID );
 		$this->assertEquals(
 			new EventContribution(
 				$eventID,

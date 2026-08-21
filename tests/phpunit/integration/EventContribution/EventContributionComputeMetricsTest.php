@@ -11,18 +11,13 @@ use MediaWiki\Extension\CampaignEvents\CampaignEventsServices;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContribution;
 use MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionComputeMetrics;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
-use MediaWiki\Http\MWHttpRequest;
 use MediaWiki\MainConfigNames;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageIdentityValue;
+use MediaWiki\Revision\RevisionLookup;
 use MediaWiki\Revision\RevisionRecord;
-use MediaWiki\Revision\RevisionStore;
-use MediaWiki\Revision\RevisionStoreFactory;
-use MediaWiki\Tests\MockWikiMapTrait;
 use MediaWiki\Title\TitleFormatter;
-use MediaWiki\WikiMap\WikiMap;
 use MediaWikiIntegrationTestCase;
-use MockHttpTrait;
 use PHPUnit\Framework\MockObject\MockObject;
 
 /**
@@ -32,30 +27,17 @@ use PHPUnit\Framework\MockObject\MockObject;
  * @covers \MediaWiki\Extension\CampaignEvents\EventContribution\EventContributionComputeMetrics
  */
 class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
-	use MockWikiMapTrait;
-	use MockHttpTrait;
-
 	private function getComputeMetrics(
-		RevisionStore $revisionStore,
+		RevisionLookup $revisionLookup,
 		TitleFormatter $titleFormatter,
-		array $extraSites = [],
-		?MWHttpRequest $httpRequest = null,
 	): EventContributionComputeMetrics {
-		$revisionStoreFactory = $this->createMock( RevisionStoreFactory::class );
-		$revisionStoreFactory->method( 'getRevisionStore' )->willReturn( $revisionStore );
-		$this->setService( 'RevisionStoreFactory', $revisionStoreFactory );
-
 		$this->setService( 'TitleFormatter', $titleFormatter );
-
-		$this->mockWikiMap( 'https://example.com', $extraSites );
-
-		$this->installMockHttp( $httpRequest );
 
 		$centralUserLookup = $this->createMock( CampaignsCentralUserLookup::class );
 		$centralUserLookup->method( 'getUserName' )->willReturn( 'Test username' );
 
 		// Mock the services
-		$this->setService( 'RevisionStoreFactory', $revisionStoreFactory );
+		$this->setService( 'RevisionLookup', $revisionLookup );
 		$this->setService( 'TitleFormatter', $titleFormatter );
 		$this->setService( CampaignsCentralUserLookup::SERVICE_NAME, $centralUserLookup );
 
@@ -85,14 +67,14 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		$revision = $this->createMockRevision( $revisionId, $revisionSize, $parentId );
 		$parentRevision = $parentSize !== null ? $this->createMockRevision( $parentId, $parentSize, null ) : null;
 
-		$revisionStore = $this->createMock( RevisionStore::class );
+		$revisionLookup = $this->createMock( RevisionLookup::class );
 		if ( $shouldThrow ) {
-			$revisionStore->expects( $this->once() )
+			$revisionLookup->expects( $this->once() )
 				->method( 'getRevisionById' )
 				->with( $revisionId )
 				->willReturn( null );
 		} else {
-			$revisionStore->expects( $this->exactly( $parentRevision ? 2 : 1 ) )
+			$revisionLookup->expects( $this->exactly( $parentRevision ? 2 : 1 ) )
 				->method( 'getRevisionById' )
 				->willReturnMap( [
 					[ $revisionId, 0, null, $revision ],
@@ -103,12 +85,11 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		$titleFormatter = $this->createMock( TitleFormatter::class );
 		// Mocking needed because there is no return type declaration on `getPrefixedText`.
 		$titleFormatter->method( 'getPrefixedText' )->willReturn( 'Some string' );
-		$computeMetrics = $this->getComputeMetrics( $revisionStore, $titleFormatter );
+		$computeMetrics = $this->getComputeMetrics( $revisionLookup, $titleFormatter );
 		$result = $computeMetrics->computeEventContribution(
 			$revisionId,
 			123,
 			456,
-			WikiMap::getCurrentWikiId()
 		);
 
 		if ( !$shouldThrow ) {
@@ -233,8 +214,8 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 		$localPage = new PageIdentityValue( 123, NS_HELP, 'I need somebody', WikiAwareEntity::LOCAL );
 		$prefixedText = 'Help:I need somebody';
 
-		$revisionStore = $this->createMock( RevisionStore::class );
-		$revisionStore->method( 'getRevisionById' )
+		$revisionLookup = $this->createMock( RevisionLookup::class );
+		$revisionLookup->method( 'getRevisionById' )
 			->with( $revID )
 			->willReturn( $this->createMockRevision( $revID, 1000, null, $localPage ) );
 		$titleFormatter = $this->createMock( TitleFormatter::class );
@@ -242,42 +223,9 @@ class EventContributionComputeMetricsTest extends MediaWikiIntegrationTestCase {
 			->method( 'getPrefixedText' )
 			->with( $localPage )
 			->willReturn( $prefixedText );
-		$computeMetrics = $this->getComputeMetrics( $revisionStore, $titleFormatter );
+		$computeMetrics = $this->getComputeMetrics( $revisionLookup, $titleFormatter );
 
-		$contrib = $computeMetrics->computeEventContribution( $revID, 456, 789, WikiMap::getCurrentWikiId() );
+		$contrib = $computeMetrics->computeEventContribution( $revID, 456, 789 );
 		$this->assertSame( $prefixedText, $contrib->getPagePrefixedtext() );
-	}
-
-	public function testGetPagePrefixedText__foreign() {
-		$this->overrideConfigValue( MainConfigNames::LanguageCode, 'en' );
-		$revID = 987;
-		$otherWikiID = 'someotherwiki';
-		$foreignPage = new PageIdentityValue( 123, 999999, 'Foreign title', $otherWikiID );
-		$foreignPrefixedText = 'CustomNS:Foreign title';
-
-		$revisionStore = $this->createMock( RevisionStore::class );
-		$revisionStore->method( 'getRevisionById' )
-			->with( $revID )
-			->willReturn( $this->createMockRevision( $revID, 1000, null, $foreignPage ) );
-		// TitleFormatter shouldn't be used for foreign pages.
-		$titleFormatter = $this->createNoOpMock( TitleFormatter::class );
-		$httpResp = [
-			'query' => [
-				'pages' => [
-					[ 'title' => $foreignPrefixedText ]
-				],
-			]
-		];
-		$httpReq = $this->makeFakeHttpRequest( json_encode( $httpResp ) );
-
-		$computeMetrics = $this->getComputeMetrics(
-			$revisionStore,
-			$titleFormatter,
-			[ [ 'wikiId' => $otherWikiID, 'server' => 'https://whatever.example.com' ] ],
-			$httpReq
-		);
-
-		$contrib = $computeMetrics->computeEventContribution( $revID, 456, 789, $otherWikiID );
-		$this->assertSame( $foreignPrefixedText, $contrib->getPagePrefixedtext() );
 	}
 }

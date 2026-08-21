@@ -15,6 +15,7 @@ use MediaWiki\Extension\CampaignEvents\Organizers\OrganizersStore;
 use MediaWiki\Extension\CampaignEvents\Participants\ParticipantsStore;
 use MediaWiki\Extension\CampaignEvents\Permissions\PermissionChecker;
 use MediaWiki\JobQueue\JobQueueGroup;
+use MediaWiki\JobQueue\JobQueueGroupFactory;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Revision\RevisionRecord;
@@ -37,7 +38,7 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 	private EventContributionValidator $validator;
 	private CampaignsCentralUserLookup $centralUserLookup;
 	private ParticipantsStore $participantsStore;
-	private JobQueueGroup $jobQueueGroup;
+	private JobQueueGroupFactory $jobQueueGroupFactory;
 	private RevisionStoreFactory $revisionStoreFactory;
 	private EventContributionStore $eventContributionStore;
 	private OrganizersStore $organizersStore;
@@ -49,7 +50,7 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 
 		$this->centralUserLookup = $this->createMock( CampaignsCentralUserLookup::class );
 		$this->participantsStore = $this->createMock( ParticipantsStore::class );
-		$this->jobQueueGroup = $this->createMock( JobQueueGroup::class );
+		$this->jobQueueGroupFactory = $this->createMock( JobQueueGroupFactory::class );
 		$this->revisionStoreFactory = $this->createMock( RevisionStoreFactory::class );
 		$this->eventContributionStore = $this->createMock( EventContributionStore::class );
 		$this->performer = $this->createMock( Authority::class );
@@ -58,7 +59,7 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 
 		$this->validator = new EventContributionValidator(
 			$this->centralUserLookup,
-			$this->jobQueueGroup,
+			$this->jobQueueGroupFactory,
 			$this->revisionStoreFactory,
 			$this->eventContributionStore,
 			$this->permissionChecker
@@ -356,13 +357,17 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 			StatusValue::newGood()
 		);
 		// Expect job to be pushed
-		$this->jobQueueGroup->expects( $this->once() )
+		$jobQueueGroup = $this->createMock( JobQueueGroup::class );
+		$jobQueueGroup->expects( $this->once() )
 			->method( 'push' )
 			->willReturnCallback(
 				function ( $job ) use ( $authorId ) {
 					$this->assertSame( $authorId, $job->params['userId'] );
 				}
 			);
+		$this->jobQueueGroupFactory->expects( $this->once() )
+			->method( 'makeJobQueueGroup' )
+			->willReturn( $jobQueueGroup );
 
 		$this->validator->validateAndSchedule( $event, 123, 'testwiki', $this->performer );
 	}
@@ -421,8 +426,11 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 		);
 		if ( $isGood ) {
 			// Expect job to be pushed
-			$this->jobQueueGroup->expects( $this->once() )
-				->method( 'push' );
+			$jobQueueGroup = $this->createMock( JobQueueGroup::class );
+			$jobQueueGroup->expects( $this->once() )->method( 'push' );
+			$this->jobQueueGroupFactory->expects( $this->once() )
+				->method( 'makeJobQueueGroup' )
+				->willReturn( $jobQueueGroup );
 		} else {
 			// Expect exception
 			$this->expectException( LocalizedHttpException::class );
@@ -482,12 +490,18 @@ class EventContributionValidatorTest extends MediaWikiUnitTestCase {
 			->with( 1, $centralUser, true )
 			->willReturn( true );
 
-		// Expect job to be pushed
-		$this->jobQueueGroup->expects( $this->once() )
-			->method( 'push' );
+		$wikiID = 'testwiki';
+
+		// Expect job to be pushed to the correct queue
+		$jobQueueGroup = $this->createMock( JobQueueGroup::class );
+		$jobQueueGroup->expects( $this->once() )->method( 'push' );
+		$this->jobQueueGroupFactory->expects( $this->once() )
+			->method( 'makeJobQueueGroup' )
+			->with( $wikiID )
+			->willReturn( $jobQueueGroup );
 
 		$this->assertTrue(
-			$this->validator->validateAndSchedule( $event, 123, 'testwiki', $this->performer )
+			$this->validator->validateAndSchedule( $event, 123, $wikiID, $this->performer )
 		);
 	}
 

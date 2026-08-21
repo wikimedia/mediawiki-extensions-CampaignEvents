@@ -11,7 +11,7 @@ use MediaWiki\Extension\CampaignEvents\MWEntity\CentralUser;
 use MediaWiki\Extension\CampaignEvents\MWEntity\UserNotGlobalException;
 use MediaWiki\Extension\CampaignEvents\Permissions\PermissionChecker;
 use MediaWiki\Extension\CampaignEvents\Rest\FailStatusUtilTrait;
-use MediaWiki\JobQueue\JobQueueGroup;
+use MediaWiki\JobQueue\JobQueueGroupFactory;
 use MediaWiki\Permissions\Authority;
 use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Revision\RevisionStoreFactory;
@@ -24,7 +24,7 @@ class EventContributionValidator {
 
 	public function __construct(
 		private readonly CampaignsCentralUserLookup $centralUserLookup,
-		private readonly JobQueueGroup $jobQueueGroup,
+		private readonly JobQueueGroupFactory $jobQueueGroupFactory,
 		private readonly RevisionStoreFactory $revisionStoreFactory,
 		private readonly EventContributionStore $eventContributionStore,
 		private readonly PermissionChecker $permissionChecker,
@@ -79,7 +79,7 @@ class EventContributionValidator {
 	}
 
 	/**
-	 * Build and enqueue the job that associates a revision with an event.
+	 * Build and enqueue the job that associates a revision with an event, potentially in a foreign job queue.
 	 *
 	 * Callers that have already established the association is valid (e.g. the post-edit
 	 * auto-association path) can use this directly to avoid re-running validation.
@@ -90,9 +90,9 @@ class EventContributionValidator {
 		int $eventID,
 		int $userID
 	): void {
-		$this->jobQueueGroup->push( new EventContributionJob( [
+		$jobQueueGroup = $this->jobQueueGroupFactory->makeJobQueueGroup( $wikiID );
+		$jobQueueGroup->push( new EventContributionJob( [
 			'revisionId' => $revisionID,
-			'wiki' => $wikiID,
 			'eventId' => $eventID,
 			'userId' => $userID,
 		] ) );

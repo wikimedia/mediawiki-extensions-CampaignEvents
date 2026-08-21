@@ -536,12 +536,9 @@ return [
 		MediaWikiServices $services
 	): EventContributionComputeMetrics {
 		return new EventContributionComputeMetrics(
-			$services->getRevisionStoreFactory(),
+			$services->getRevisionLookup(),
 			$services->getTitleFormatter(),
 			$services->get( CampaignsCentralUserLookup::SERVICE_NAME ),
-			$services->getMainWANObjectCache(),
-			$services->getSiteLookup(),
-			$services->getHttpRequestFactory(),
 		);
 	},
 	EventContributionValidator::SERVICE_NAME => static function (
@@ -549,7 +546,7 @@ return [
 	): EventContributionValidator {
 		return new EventContributionValidator(
 			$services->get( CampaignsCentralUserLookup::SERVICE_NAME ),
-			$services->getJobQueueGroup(),
+			$services->getJobQueueGroupFactory(),
 			$services->getRevisionStoreFactory(),
 			$services->get( EventContributionStore::SERVICE_NAME ),
 			$services->get( PermissionChecker::SERVICE_NAME )
