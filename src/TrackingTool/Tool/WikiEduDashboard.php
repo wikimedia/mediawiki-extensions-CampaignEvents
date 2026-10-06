@@ -399,7 +399,7 @@ class WikiEduDashboard extends TrackingTool {
 		}
 
 		$pathBits = explode( '/', trim( $urlBits['path'], '/' ) );
-		if ( count( $pathBits ) !== 3 || $pathBits[0] !== 'courses' ) {
+		if ( count( $pathBits ) < 3 || $pathBits[0] !== 'courses' || $pathBits[1] === '' || $pathBits[2] === '' ) {
 			throw new InvalidToolURLException( $baseURL, 'Invalid path: ' . $url );
 		}
 

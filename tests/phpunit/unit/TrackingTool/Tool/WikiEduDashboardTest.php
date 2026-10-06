@@ -554,10 +554,20 @@ class WikiEduDashboardTest extends MediaWikiUnitTestCase {
 				'https://dashboard-testing.wikiedu.org/courses/Organization/',
 				null,
 			],
+			'Good URL, HTTPS, empty first part of course ID (courses//Course)' => [
+				$baseUrl,
+				'https://dashboard-testing.wikiedu.org/courses//Course',
+				null,
+			],
+			'Good URL, HTTPS, empty second part of course ID (courses/Organization//subpage)' => [
+				$baseUrl,
+				'https://dashboard-testing.wikiedu.org/courses/Organization//subpage',
+				null,
+			],
 			'Good URL, HTTPS, course ID with too many parts' => [
 				$baseUrl,
 				'https://dashboard-testing.wikiedu.org/courses/Organization/Course/XYZ',
-				null,
+				'Organization/Course',
 			],
 			'Wrong path letter case' => [
 				$baseUrl,
