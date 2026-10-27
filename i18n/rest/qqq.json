@@ -8,6 +8,7 @@
 			"Verdy p"
 		]
 	},
+	"campaignevents-rest-calendar-name": "The name of the wiki's calendar, for use in the iCalendar format.\n\nParameters:\n* $1 - The name of the wiki",
 	"campaignevents-rest-event-not-found": "Error message used when the event ID provided by the user does not correspond to an existing event.",
 	"campaignevents-rest-enable-registration-permission-denied": "Error message used when an unauthorized user attempts to enable an event registration.",
 	"campaignevents-rest-edit-page-nonlocal": "Error message used when trying to edit an event registration via the API but it cannot be edited from the current wiki.\n\nParameters:\n* $1 - The ID/name of the wiki where the event registration was enabled",
@@ -92,6 +93,7 @@
 	"campaignevents-rest-get-registration-desc": "Description of the REST API endpoint for getting details of an event. Shown in the REST API sandbox.",
 	"campaignevents-rest-update-registration-desc": "Description of the REST API endpoint for updating an event. Shown in the REST API sandbox.",
 	"campaignevents-rest-delete-registration-desc": "Description of the REST API endpoint for deleting an event. Shown in the REST API sandbox.",
+	"campaignevents-rest-get-registration-ics-desc": "Description of the REST API endpoint for getting an iCalendar representation of an event registration. Shown in the REST API sandbox.",
 	"campaignevents-rest-register-for-event-desc": "Description of the REST API endpoint for registering for an event. Shown in the REST API sandbox.",
 	"campaignevents-rest-cancel-own-registration-desc": "Description of the REST API endpoint for canceling participation in an event. Shown in the REST API sandbox.",
 	"campaignevents-rest-get-own-registration-info-desc": "Description of the REST API endpoint for getting information of the user's participation in an event. Shown in the REST API sandbox.",

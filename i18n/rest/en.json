@@ -5,6 +5,7 @@
 			"Daimona Eaytoy"
 		]
 	},
+	"campaignevents-rest-calendar-name": "$1 events",
 	"campaignevents-rest-event-not-found": "There is no event with this ID.",
 	"campaignevents-rest-enable-registration-permission-denied": "You are not allowed to enable event registrations.",
 	"campaignevents-rest-edit-page-nonlocal": "This event registration was enabled on the following wiki and should be edited there: $1.",
@@ -89,6 +90,7 @@
 	"campaignevents-rest-get-registration-desc": "Returns full details of a single event registration identified by its numeric ID. Visibility of sensitive fields such as meeting URLs is subject to permission checks.",
 	"campaignevents-rest-update-registration-desc": "Updates an existing event registration. The authenticated user must be an organizer of the event or have the appropriate permissions.",
 	"campaignevents-rest-delete-registration-desc": "Permanently deletes an event registration. The authenticated user must have permission to delete the event. This action cannot be undone.",
+	"campaignevents-rest-get-registration-ics-desc": "Returns an iCalendar representation of the specified event registration, suitable for importing into calendar applications. Visibility of sensitive fields such as meeting URLs is subject to permission checks.",
 	"campaignevents-rest-register-for-event-desc": "Registers the currently authenticated user as a participant in the specified event, which must be hosted on the local wiki.",
 	"campaignevents-rest-cancel-own-registration-desc": "Cancels the currently authenticated user's participation in the specified event.",
 	"campaignevents-rest-get-own-registration-info-desc": "Returns registration details for the currently authenticated user in the specified event, including privacy setting and any answers submitted to participant questions.",

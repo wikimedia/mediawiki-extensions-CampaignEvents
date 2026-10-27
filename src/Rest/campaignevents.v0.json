@@ -123,6 +123,29 @@
 				}
 			}
 		},
+		"/event_registration/{id}/event.ics": {
+			"get": {
+				"operationId": "getEventRegistrationIcs",
+				"summary": "Get event registration iCalendar file",
+				"x-i18n-description": "campaignevents-rest-get-registration-ics-desc",
+				"tags": [
+					"Events"
+				],
+				"handler": {
+					"class": "MediaWiki\\Extension\\CampaignEvents\\Rest\\GetEventRegistrationIcsHandler",
+					"services": [
+						"MainConfig",
+						"CampaignEventsEventLookup",
+						"CampaignEventsPermissionChecker",
+						"CampaignEventsCentralUserLookup",
+						"CampaignEventsOrganizersStore",
+						"CampaignEventsParticipantsStore",
+						"CampaignEventsPageURLResolver",
+						"CampaignEventsEventFormatter"
+					]
+				}
+			}
+		},
 		"/event_registration/{id}/participants/self": {
 			"put": {
 				"operationId": "registerForEvent",

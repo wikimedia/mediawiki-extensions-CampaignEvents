@@ -8,6 +8,7 @@ use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
 use MediaWiki\Extension\CampaignEvents\Event\EventRegistration;
 use MediaWiki\Extension\CampaignEvents\MWEntity\WikiLookup;
 use MediaWiki\Extension\CampaignEvents\Special\SpecialEventDetails;
+use MediaWiki\Html\Html;
 use MediaWiki\Language\Language;
 use MediaWiki\Linker\LinkRenderer;
 use MediaWiki\SpecialPage\SpecialPage;
@@ -87,5 +88,63 @@ class EventFormatter {
 			return $address->getAddressWithoutCountry() . "\n" . $countryString;
 		}
 		return $output;
+	}
+
+	/**
+	 * Format a plaintext description with event details for use in calendar invites.
+	 *
+	 * @param string $meetingUrlLabel The label for the meeting URL
+	 * @param string|null $meetingURL The meeting URL, if any
+	 * @param string $chatUrlLabel The label for the chat URL
+	 * @param string|null $chatURL The chat URL, if any
+	 * @return string The formatted plaintext description
+	 */
+	public function formatPlaintextDescriptionForCalendar(
+		string $meetingUrlLabel,
+		?string $meetingURL,
+		string $chatUrlLabel,
+		?string $chatURL
+	): string {
+		$sections = [];
+
+		if ( $meetingURL ) {
+			$sections[] = $meetingUrlLabel . "\n" . $meetingURL;
+		}
+		if ( $chatURL ) {
+			$sections[] = $chatUrlLabel . "\n" . $chatURL;
+		}
+
+		return implode( "\n\n", $sections );
+	}
+
+	/**
+	 * Format an HTML description with event details for use in calendar invites.
+	 *
+	 * @param string $meetingUrlLabel The label for the meeting URL
+	 * @param string|null $meetingURL The meeting URL, if any
+	 * @param string $chatUrlLabel The label for the chat URL
+	 * @param string|null $chatURL The chat URL, if any
+	 * @return string The formatted HTML description
+	 */
+	public function formatHtmlDescriptionForCalendar(
+		string $meetingUrlLabel,
+		?string $meetingURL,
+		string $chatUrlLabel,
+		?string $chatURL
+	): string {
+		$sections = [];
+
+		if ( $meetingURL ) {
+			$sections[] = Html::element( 'b', [], $meetingUrlLabel )
+				. '<br>'
+				. Html::element( 'a', [ 'href' => $meetingURL, 'target' => "_blank" ], $meetingURL );
+		}
+		if ( $chatURL ) {
+			$sections[] = Html::element( 'b', [], $chatUrlLabel )
+				. '<br>'
+				. Html::element( 'a', [ 'href' => $chatURL, 'target' => '_blank' ], $chatURL );
+		}
+
+		return implode( '<br><br>', $sections );
 	}
 }
