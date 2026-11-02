@@ -118,4 +118,24 @@ class RegistrationNotificationPresentationModelTest extends MediaWikiIntegration
 			$model->getBodyMessage()->text()
 		);
 	}
+
+	public function testNotificationContainsCalendarLinks() {
+		$eventID = $this->saveEventWithData( [] );
+		$model = $this->makeNotificationModel( $eventID );
+
+		$this->assertStringContainsString(
+			'campaignevents-notification-registration-details-calendars',
+			$model->getBodyMessage()->text()
+		);
+	}
+
+	public function testNotificationContainsCalendarsWarning() {
+		$eventID = $this->saveEventWithData( [] );
+		$model = $this->makeNotificationModel( $eventID );
+
+		$this->assertStringContainsString(
+			'campaignevents-calendars-warning',
+			$model->getBodyMessage()->text()
+		);
+	}
 }

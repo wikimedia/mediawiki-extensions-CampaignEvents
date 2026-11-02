@@ -4,6 +4,7 @@ declare( strict_types=1 );
 namespace MediaWiki\Extension\CampaignEvents\Notifications;
 
 use MediaWiki\Context\RequestContext;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
 use MediaWiki\Extension\CampaignEvents\CampaignEventsServices;
 use MediaWiki\Extension\CampaignEvents\Event\EventRegistration;
 use MediaWiki\Extension\CampaignEvents\Event\ExistingEventRegistration;
@@ -20,9 +21,11 @@ use MediaWiki\Extension\Notifications\Model\Event;
 use MediaWiki\Html\Html;
 use MediaWiki\Language\Language;
 use MediaWiki\Language\RawMessage;
+use MediaWiki\MediaWikiServices;
 use MediaWiki\Message\Message;
 use MediaWiki\SpecialPage\SpecialPage;
 use MediaWiki\User\User;
+use Wikimedia\Message\IMessageFormatterFactory;
 
 class RegistrationNotificationPresentationModel extends EchoEventPresentationModel {
 	public const ICON_NAME = 'campaignevents-registration';
@@ -35,6 +38,8 @@ class RegistrationNotificationPresentationModel extends EchoEventPresentationMod
 	private readonly OrganizersStore $organizersStore;
 	private readonly UserLinker $userLinker;
 	private readonly EventFormatter $eventFormatter;
+	private readonly CalendarIntegrationFactory $calendarIntegrationFactory;
+	private readonly IMessageFormatterFactory $messageFormatterFactory;
 
 	/**
 	 * @param Event $event
@@ -57,6 +62,8 @@ class RegistrationNotificationPresentationModel extends EchoEventPresentationMod
 		$this->organizersStore = CampaignEventsServices::getOrganizersStore();
 		$this->userLinker = CampaignEventsServices::getUserLinker();
 		$this->eventFormatter = CampaignEventsServices::getEventFormatter();
+		$this->calendarIntegrationFactory = CampaignEventsServices::getCalendarIntegrationFactory();
+		$this->messageFormatterFactory = MediaWikiServices::getInstance()->getMessageFormatterFactory();
 	}
 
 	/**
@@ -172,7 +179,31 @@ class RegistrationNotificationPresentationModel extends EchoEventPresentationMod
 		$timezoneMsg = $this->msg( 'campaignevents-notification-registration-details-dates-timezone' )
 			->params( $formattedTimezone )
 			->parse();
-		$ret .= Html::rawElement( 'div', [], $timezoneMsg );
+		$ret .= Html::rawElement( 'p', [], $timezoneMsg );
+
+		$calendarLinks = [];
+		foreach ( $this->calendarIntegrationFactory->getCalendarIntegrations() as $calendar ) {
+			$calendarLinks[] = $this->makeLink(
+				$calendar->getEventCalendarUrl(
+					$this->eventRegistration,
+					$this->eventFormatter,
+					$this->messageFormatterFactory->getTextFormatter( $this->language->getCode() ),
+					true
+				),
+				$this->msg(
+					'campaignevents-calendar-integration-' . $calendar->getCalendarName()
+				)->text()
+			);
+		}
+		$calendarRow = $this->msg( 'campaignevents-notification-registration-details-calendars' )
+			->rawParams( $this->language->pipeList( $calendarLinks ) )
+			->parse();
+		$ret .= Html::rawElement( 'p', [], $calendarRow );
+
+		$calendarIntegrationWarning = $this->msg(
+			'campaignevents-calendars-warning'
+		)->text();
+		$ret .= Html::element( 'p', [], $calendarIntegrationWarning );
 
 		return $ret;
 	}
