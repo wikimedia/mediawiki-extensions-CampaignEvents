@@ -73,19 +73,21 @@ class EventFormatter {
 	public function formatAddress(
 		Address $address,
 		string $languageCode,
-		?string $noAddressMsg = null
+		?string $noAddressMsg = null,
+		string $separator = "\n"
 	): string {
 		$countryString = $this->countryProvider->getCountryName( $address->getCountryCode(), $languageCode );
 		$addressWithoutCountry = $address->getAddressWithoutCountry();
 		if ( $addressWithoutCountry === null || $addressWithoutCountry === '' ) {
 			$output = $countryString;
 			if ( $noAddressMsg ) {
-				$output .= "\n" . $noAddressMsg;
+				$output .= $separator . $noAddressMsg;
 			}
 		} else {
-			// This is quite ugly, but we can't do much better without geocoding and letting the user enter
-			// the full address (T309325).
-			return $address->getAddressWithoutCountry() . "\n" . $countryString;
+			// This is the best we can do without geocoding and letting the user enter the full
+			// address (T309325).
+			$addressLines = explode( "\n", $addressWithoutCountry );
+			return implode( $separator, $addressLines ) . $separator . $countryString;
 		}
 		return $output;
 	}

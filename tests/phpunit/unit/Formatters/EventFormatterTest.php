@@ -41,6 +41,7 @@ class EventFormatterTest extends MediaWikiUnitTestCase {
 		string $expected,
 		?string $messageKey = null,
 		string $languageCode = 'en',
+		string $separator = "\n",
 	) {
 		$formatter = $this->getFormatter();
 		$this->assertSame(
@@ -48,7 +49,8 @@ class EventFormatterTest extends MediaWikiUnitTestCase {
 			$formatter->formatAddress(
 				$address,
 				$languageCode,
-				$messageKey
+				$messageKey,
+				$separator
 			)
 		);
 	}
@@ -80,6 +82,35 @@ class EventFormatterTest extends MediaWikiUnitTestCase {
 		yield 'Country code, no address, no fallback' => [
 			new Address( null, $countryCode ),
 			"$countryEnglish",
+		];
+
+		yield 'Multi-line address and country code' => [
+			new Address( "Line 1\nLine 2", $countryCode ),
+			"Line 1\nLine 2\n$countryEnglish",
+		];
+
+		yield 'Address and country code, custom separator' => [
+			new Address( $address, $countryCode ),
+			"$address, $countryEnglish",
+			null,
+			'en',
+			', ',
+		];
+
+		yield 'Multi-line address and country code, custom separator' => [
+			new Address( "Line 1\nLine 2", $countryCode ),
+			"Line 1, Line 2, $countryEnglish",
+			null,
+			'en',
+			', ',
+		];
+
+		yield 'Country code, no address, custom separator' => [
+			new Address( null, $countryCode ),
+			"$countryEnglish | $noAddressMessageKey",
+			$noAddressMessageKey,
+			'en',
+			' | ',
 		];
 	}
 
