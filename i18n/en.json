@@ -413,6 +413,8 @@
 	"campaignevents-notification-registration-event-page-link": "View event page",
 	"campaignevents-notification-registration-chat-link": "Join group chat",
 	"campaignevents-notification-registration-collaboration-list-link": "Visit the <strong>[[Special:AllEvents|Collaboration list]]</strong> to find more events and communities on the wikis.",
+	"campaignevents-calendar-integration-ics": "Download calendar invite (.ics)",
+	"campaignevents-calendar-integration-google": "Google calendar",
 	"campaignevents-event-details-email-recipients-label": "Recipients",
 	"campaignevents-event-details-email-recipients-link-text": "Add recipients",
 	"campaignevents-event-details-email-subject-label": "Subject",

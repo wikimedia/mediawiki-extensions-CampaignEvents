@@ -7,6 +7,7 @@ use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Extension\CampaignEvents\Address\AddressStore;
 use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
 use MediaWiki\Extension\CampaignEvents\CampaignEventsServices;
 use MediaWiki\Extension\CampaignEvents\Database\CampaignsDatabaseHelper;
 use MediaWiki\Extension\CampaignEvents\Event\DeleteEventCommand;
@@ -284,6 +285,12 @@ return [
 	CampaignEventsHookRunner::SERVICE_NAME =>
 		static function ( MediaWikiServices $services ): CampaignEventsHookRunner {
 			return new CampaignEventsHookRunner( $services->getHookContainer() );
+		},
+	CalendarIntegrationFactory::SERVICE_NAME =>
+		static function ( MediaWikiServices $services ): CalendarIntegrationFactory {
+			return new CalendarIntegrationFactory(
+				$services->getMainConfig()
+			);
 		},
 	PolicyMessagesLookup::SERVICE_NAME => static function ( MediaWikiServices $services ): PolicyMessagesLookup {
 		return new PolicyMessagesLookup(

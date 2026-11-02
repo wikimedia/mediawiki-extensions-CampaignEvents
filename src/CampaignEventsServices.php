@@ -7,6 +7,7 @@ namespace MediaWiki\Extension\CampaignEvents;
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\CampaignEvents\Address\AddressStore;
 use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
 use MediaWiki\Extension\CampaignEvents\Database\CampaignsDatabaseHelper;
 use MediaWiki\Extension\CampaignEvents\Event\DeleteEventCommand;
 use MediaWiki\Extension\CampaignEvents\Event\EditEventCommand;
@@ -376,5 +377,11 @@ class CampaignEventsServices {
 		?ContainerInterface $services = null
 	): WorklistPagesLookupFactory {
 		return ( $services ?? MediaWikiServices::getInstance() )->get( WorklistPagesLookupFactory::SERVICE_NAME );
+	}
+
+	public static function getCalendarIntegrationFactory(
+		?ContainerInterface $services = null
+	): CalendarIntegrationFactory {
+		return ( $services ?? MediaWikiServices::getInstance() )->get( CalendarIntegrationFactory::SERVICE_NAME );
 	}
 }
