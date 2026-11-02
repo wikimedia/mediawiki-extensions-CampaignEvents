@@ -272,8 +272,10 @@ return [
 				$services->get( CampaignsPageFactory::SERVICE_NAME ),
 				$services->get( CampaignsCentralUserLookup::SERVICE_NAME ),
 				$services->get( EventTimeFormatter::SERVICE_NAME ),
+				$services->get( EventFormatter::SERVICE_NAME ),
 				$services->get( EventPageCacheUpdater::SERVICE_NAME ),
 				$services->get( EventQuestionsRegistry::SERVICE_NAME ),
+				$services->get( CalendarIntegrationFactory::SERVICE_NAME ),
 				$services->getGroupPermissionsLookup(),
 				// Pass whole config so the value is lazy loaded when needed for performance
 				$services->get( CampaignEventsServices::CAMPAIGN_EVENTS_CONFIGURATION ),

@@ -6,8 +6,10 @@ namespace MediaWiki\Extension\CampaignEvents\EventPage;
 
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
 use MediaWiki\Extension\CampaignEvents\Event\PageEventLookup;
 use MediaWiki\Extension\CampaignEvents\EventGoal\GoalProgressFormatter;
+use MediaWiki\Extension\CampaignEvents\Formatters\EventFormatter;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsPageFactory;
 use MediaWiki\Extension\CampaignEvents\Organizers\OrganizersStore;
@@ -34,8 +36,10 @@ class EventPageDecoratorFactory {
 		private readonly CampaignsPageFactory $campaignsPageFactory,
 		private readonly CampaignsCentralUserLookup $centralUserLookup,
 		private readonly EventTimeFormatter $eventTimeFormatter,
+		private readonly EventFormatter $eventFormatter,
 		private readonly EventPageCacheUpdater $eventPageCacheUpdater,
 		private readonly EventQuestionsRegistry $eventQuestionsRegistry,
+		private readonly CalendarIntegrationFactory $calendarIntegrationFactory,
 		private readonly GroupPermissionsLookup $groupPermissionsLookup,
 		private readonly Config $config,
 		private readonly CountryProvider $countryProvider,
@@ -58,8 +62,10 @@ class EventPageDecoratorFactory {
 			$this->campaignsPageFactory,
 			$this->centralUserLookup,
 			$this->eventTimeFormatter,
+			$this->eventFormatter,
 			$this->eventPageCacheUpdater,
 			$this->eventQuestionsRegistry,
+			$this->calendarIntegrationFactory,
 			$this->groupPermissionsLookup,
 			$this->config,
 			$this->countryProvider,

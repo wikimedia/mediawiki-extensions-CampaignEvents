@@ -7,10 +7,12 @@ namespace MediaWiki\Extension\CampaignEvents\EventPage;
 use LogicException;
 use MediaWiki\Config\Config;
 use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
 use MediaWiki\Extension\CampaignEvents\Event\EventRegistration;
 use MediaWiki\Extension\CampaignEvents\Event\ExistingEventRegistration;
 use MediaWiki\Extension\CampaignEvents\Event\PageEventLookup;
 use MediaWiki\Extension\CampaignEvents\EventGoal\GoalProgressFormatter;
+use MediaWiki\Extension\CampaignEvents\Formatters\EventFormatter;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsPageFactory;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CentralUser;
@@ -92,8 +94,10 @@ class EventPageDecorator {
 		private readonly CampaignsPageFactory $campaignsPageFactory,
 		private readonly CampaignsCentralUserLookup $centralUserLookup,
 		private readonly EventTimeFormatter $eventTimeFormatter,
+		private readonly EventFormatter $eventFormatter,
 		private readonly EventPageCacheUpdater $eventPageCacheUpdater,
 		private readonly EventQuestionsRegistry $eventQuestionsRegistry,
+		private readonly CalendarIntegrationFactory $calendarIntegrationFactory,
 		private readonly GroupPermissionsLookup $groupPermissionsLookup,
 		private readonly Config $config,
 		private readonly CountryProvider $countryProvider,
@@ -295,6 +299,27 @@ class EventPageDecorator {
 			(string)$registration->getID()
 		)->getFullURL( [ 'tab' => SpecialEventDetails::CONTRIBUTIONS_PANEL ] );
 
+		$calendarIntegrations = $this->calendarIntegrationFactory->getCalendarIntegrations();
+		$calendarLinks = [];
+		foreach ( $calendarIntegrations as $integration ) {
+			$calendarLinks[] = [
+				'name' => $this->msgFormatter->format(
+					MessageValue::new(
+						'campaignevents-calendar-integration-' . $integration->getCalendarName()
+					)
+				),
+				'url' => $integration->getEventCalendarUrl(
+					$registration,
+					$this->eventFormatter,
+					$this->msgFormatter,
+					(
+						$userStatus === self::USER_STATUS_ORGANIZER
+						|| $userStatus === self::USER_STATUS_PARTICIPANT_CAN_UNREGISTER
+					)
+				)
+			];
+		}
+
 		$this->out->addJsConfigVars( [
 			'wgCampaignEventsEventID' => $registration->getID(),
 			'wgCampaignEventsParticipantIsPublic' => $this->participantIsPublic,
@@ -309,6 +334,7 @@ class EventPageDecorator {
 			'wgCampaignEventsPrivateAccessMessage' => $privateAccessMessage->parse(),
 			'wgCampaignEventsContributionsEnabled' => $showContributionPromptSection,
 			'wgCampaignEventsContributionsTabURL' => $contributionsTabURL,
+			'wgCampaignEventsCalendarLinks' => $calendarLinks,
 		] );
 	}
 
@@ -485,13 +511,36 @@ class EventPageDecorator {
 		$timezoneMsg = $this->out->msg( 'campaignevents-eventpage-header-timezone' )
 			->params( $formattedTimezone )
 			->parse();
+
+		// In no-JS, the "Add to calendar" button will be whatever goes first in the array of
+		// calendar integrations. This button will get upgraded to a dropdown in JS.
+		$calendarIntegrations = $this->calendarIntegrationFactory->getCalendarIntegrations();
+		$addToCalendarButton = new ButtonWidget( [
+			'framed' => false,
+			'flags' => [ 'progressive' ],
+			'label' => $this->msgFormatter->format(
+				MessageValue::new( 'campaignevents-eventpage-header-calendars' )
+			),
+			'classes' => [ 'ext-campaignevents-eventpage-add-to-calendar-btn' ],
+			'target' => '_blank',
+			'href' => $calendarIntegrations[ 0 ]->getEventCalendarUrl(
+				$registration,
+				$this->eventFormatter,
+				$this->msgFormatter,
+				(
+					$userStatus === self::USER_STATUS_ORGANIZER
+					|| $userStatus === self::USER_STATUS_PARTICIPANT_CAN_UNREGISTER
+				)
+			)
+		] );
+
 		$items[] = new HtmlSnippet( TextWithIconWidget::build(
 			'clock',
 			$this->msgFormatter->format(
 				MessageValue::new( 'campaignevents-eventpage-header-dates-label' )
 			),
 			EventTimeFormatter::wrapRangeForConversion( $registration, $datesMsg ) .
-				Html::rawElement( 'div', [], $timezoneMsg ),
+				Html::rawElement( 'div', [], $timezoneMsg . $addToCalendarButton ),
 			[ 'ext-campaignevents-eventpage-header-time' ]
 		) );
 

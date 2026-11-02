@@ -8,6 +8,7 @@
 		ParticipantRegistrationDialog = require( './ParticipantRegistrationDialog.js' ),
 		EnableRegistrationDialog = require( './EnableRegistrationDialog.js' ),
 		ManageRegistrationWidget = require( './ManageRegistrationWidget.js' ),
+		AddToCalendarWidget = require( './AddToCalendarWidget.js' ),
 		EventQuestions = require( './EventQuestions.js' ),
 		timeZoneConverter = require( '../TimeZoneConverter.js' ),
 		worklistEventDiscoveryTracking = require( 'ext.campaignEvents.worklistEventDiscoveryTracking' ),
@@ -24,6 +25,7 @@
 		isTestRegistration = mw.config.get( 'wgCampaignEventsIsTestRegistration' ),
 		registrationUpdatedWarnings = mw.config.get( 'wgCampaignEventsRegistrationUpdatedWarnings' ),
 		showContributionStatsSection = mw.config.get( 'wgCampaignEventsContributionsEnabled' ),
+		calendarLinks = mw.config.get( 'wgCampaignEventsCalendarLinks' ),
 		windowManager = new OO.ui.WindowManager();
 	let confirmUnregistrationDialog,
 		participantRegistrationDialog;
@@ -311,6 +313,19 @@
 	}
 
 	/**
+	 * Replace the "Add to calendar" button with a dropdown list of available calendar integrations.
+	 */
+	function replaceAddToCalendarButton() {
+		const $layout = $( '.ext-campaignevents-eventpage-add-to-calendar-btn' );
+		if ( !$layout.length ) {
+			return;
+		}
+
+		const menu = new AddToCalendarWidget( calendarLinks, {} );
+		$layout.replaceWith( menu.$element );
+	}
+
+	/**
 	 * If the user has just updated the registration, show a success notifications, and warnings
 	 * if there are any.
 	 */
@@ -343,6 +358,7 @@
 	$( () => {
 		$( document.body ).append( windowManager.$element );
 		replaceManageRegistrationLayout();
+		replaceAddToCalendarButton();
 
 		maybeShowRegistrationSuccessNotification();
 		setupTimeConversion();

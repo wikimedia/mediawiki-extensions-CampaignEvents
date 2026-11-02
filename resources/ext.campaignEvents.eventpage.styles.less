@@ -75,6 +75,10 @@
 	flex-grow: 1; // Make sure that they take up all the available width and only leave space between them
 }
 
+.ext-campaignevents-eventpage-add-to-calendar-btn {
+	margin: 0.5em 1em;
+}
+
 .ext-campaignevents-eventpage-details-btn.oo-ui-buttonElement-frameless.oo-ui-labelElement:first-child {
 	// Remove negative margin set by OOUI
 	margin-left: 0;
@@ -146,5 +150,16 @@
 			// Make the button full-width on mobile.
 			width: 100%;
 		}
+	}
+}
+
+.ext-campaignevents-eventpage-add-to-calendar-btn-warning {
+	font-size: 0.9em;
+
+	&.oo-ui-optionWidget.oo-ui-labelElement > .oo-ui-labelElement-label {
+		// Unset default MenuOptionWidget styling to allow text wrapping.
+		white-space: initial;
+		text-overflow: initial;
+		overflow: initial;
 	}
 }

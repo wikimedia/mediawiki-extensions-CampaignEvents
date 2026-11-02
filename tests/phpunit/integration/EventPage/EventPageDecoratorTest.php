@@ -8,12 +8,15 @@ use Generator;
 use LogicException;
 use MediaWiki\Config\HashConfig;
 use MediaWiki\Extension\CampaignEvents\Address\CountryProvider;
+use MediaWiki\Extension\CampaignEvents\Calendars\CalendarIntegrationFactory;
+use MediaWiki\Extension\CampaignEvents\Calendars\ICalendarIntegration;
 use MediaWiki\Extension\CampaignEvents\Event\EventRegistration;
 use MediaWiki\Extension\CampaignEvents\Event\ExistingEventRegistration;
 use MediaWiki\Extension\CampaignEvents\Event\PageEventLookup;
 use MediaWiki\Extension\CampaignEvents\EventGoal\GoalProgressFormatter;
 use MediaWiki\Extension\CampaignEvents\EventPage\EventPageCacheUpdater;
 use MediaWiki\Extension\CampaignEvents\EventPage\EventPageDecorator;
+use MediaWiki\Extension\CampaignEvents\Formatters\EventFormatter;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsPageFactory;
 use MediaWiki\Extension\CampaignEvents\MWEntity\MWPageProxy;
@@ -54,6 +57,7 @@ class EventPageDecoratorTest extends MediaWikiIntegrationTestCase {
 		OutputPage $out,
 		?GoalProgressFormatter $goalProgressFormatter = null,
 		?TitleFactory $titleFactory = null,
+		?CalendarIntegrationFactory $calendarIntegrationFactory = null,
 	): EventPageDecorator {
 		// Explicit mocking to make sure that information such as the page namespace is preserved.
 		$campaignsPageFactory = $this->createMock( CampaignsPageFactory::class );
@@ -85,6 +89,12 @@ class EventPageDecoratorTest extends MediaWikiIntegrationTestCase {
 			$titleFactory->method( 'newFromPageIdentity' )->willReturn( $title );
 		}
 
+		if ( !$calendarIntegrationFactory ) {
+			$calendarIntegrationFactory = $this->createMock( CalendarIntegrationFactory::class );
+			$calendarIntegrationFactory->method( 'getCalendarIntegrations' )
+				->willReturn( [ $this->makeCalendarIntegration( 'https://calendar.example/default' ) ] );
+		}
+
 		return new EventPageDecorator(
 			$pageEventLookup,
 			$this->createMock( ParticipantsStore::class ),
@@ -94,8 +104,10 @@ class EventPageDecoratorTest extends MediaWikiIntegrationTestCase {
 			$campaignsPageFactory,
 			$this->createMock( CampaignsCentralUserLookup::class ),
 			$this->createMock( EventTimeFormatter::class ),
+			$this->createMock( EventFormatter::class ),
 			$this->createMock( EventPageCacheUpdater::class ),
 			$this->createMock( EventQuestionsRegistry::class ),
+			$calendarIntegrationFactory,
 			$this->createMock( GroupPermissionsLookup::class ),
 			new HashConfig( [
 				'CampaignEventsEventNamespaces' => $allowedNamespaces
@@ -107,6 +119,14 @@ class EventPageDecoratorTest extends MediaWikiIntegrationTestCase {
 			$performer,
 			$out
 		);
+	}
+
+	/** @return ICalendarIntegration&MockObject */
+	private function makeCalendarIntegration( string $url ): ICalendarIntegration {
+		$integration = $this->createMock( ICalendarIntegration::class );
+		$integration->method( 'getCalendarName' )->willReturn( 'test' );
+		$integration->method( 'getEventCalendarUrl' )->willReturn( $url );
+		return $integration;
 	}
 
 	/** @return OutputPage&MockObject */
@@ -492,5 +512,87 @@ class EventPageDecoratorTest extends MediaWikiIntegrationTestCase {
 			],
 			true,
 		];
+	}
+
+	/**
+	 * @covers ::addRegistrationHeader
+	 */
+	public function testAddToCalendarButtonUsesFirstIntegration(): void {
+		$registration = $this->makeActiveRegistration();
+		$pageEventLookup = $this->createMock( PageEventLookup::class );
+		$pageEventLookup->method( 'getRegistrationForLocalPage' )->willReturn( $registration );
+
+		$calendarIntegrationFactory = $this->createMock( CalendarIntegrationFactory::class );
+		$calendarIntegrationFactory->method( 'getCalendarIntegrations' )->willReturn( [
+			$this->makeCalendarIntegration( 'https://calendar.example/first' ),
+			$this->makeCalendarIntegration( 'https://calendar.example/second' ),
+		] );
+
+		$addedHTML = '';
+		$out = $this->getMockOutputPage();
+		$out->method( 'addHTML' )
+			->willReturnCallback( static function ( $html ) use ( &$addedHTML ) {
+				$addedHTML .= $html;
+			} );
+
+		$decorator = $this->getDecorator(
+			$pageEventLookup,
+			[ NS_EVENT ],
+			false,
+			$this->mockRegisteredUltimateAuthority(),
+			$out,
+			calendarIntegrationFactory: $calendarIntegrationFactory,
+		);
+		$decorator->decoratePage(
+			new PageIdentityValue( 42, NS_EVENT, 'Event:CalendarTest', PageIdentity::LOCAL )
+		);
+
+		$this->assertStringContainsString( 'ext-campaignevents-eventpage-add-to-calendar-btn', $addedHTML );
+		$this->assertStringContainsString( 'https://calendar.example/first', $addedHTML );
+		$this->assertStringNotContainsString( 'https://calendar.example/second', $addedHTML );
+	}
+
+	/**
+	 * @covers ::addRegistrationHeader
+	 */
+	public function testCalendarLinksAddedToJsConfig(): void {
+		$registration = $this->makeActiveRegistration();
+		$pageEventLookup = $this->createMock( PageEventLookup::class );
+		$pageEventLookup->method( 'getRegistrationForLocalPage' )->willReturn( $registration );
+
+		$calendarIntegrationFactory = $this->createMock( CalendarIntegrationFactory::class );
+		$calendarIntegrationFactory->method( 'getCalendarIntegrations' )->willReturn( [
+			$this->makeCalendarIntegration( 'https://calendar.example/first' ),
+			$this->makeCalendarIntegration( 'https://calendar.example/second' ),
+		] );
+
+		$calendarLinks = null;
+		$out = $this->getMockOutputPage();
+		$out->method( 'addJsConfigVars' )
+			->willReturnCallback( static function ( $vars ) use ( &$calendarLinks ) {
+				if ( array_key_exists( 'wgCampaignEventsCalendarLinks', $vars ) ) {
+					$calendarLinks = $vars['wgCampaignEventsCalendarLinks'];
+				}
+			} );
+
+		$decorator = $this->getDecorator(
+			$pageEventLookup,
+			[ NS_EVENT ],
+			false,
+			$this->mockRegisteredUltimateAuthority(),
+			$out,
+			calendarIntegrationFactory: $calendarIntegrationFactory,
+		);
+		$decorator->decoratePage(
+			new PageIdentityValue( 42, NS_EVENT, 'Event:CalendarTest', PageIdentity::LOCAL )
+		);
+
+		$this->assertSame(
+			[
+				[ 'name' => '', 'url' => 'https://calendar.example/first' ],
+				[ 'name' => '', 'url' => 'https://calendar.example/second' ],
+			],
+			$calendarLinks
+		);
 	}
 }

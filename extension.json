@@ -701,6 +701,7 @@
 				"ext.campaignEvents.eventpage/EnableRegistrationDialog.js",
 				"ext.campaignEvents.eventpage/ParticipantRegistrationDialog.js",
 				"ext.campaignEvents.eventpage/ManageRegistrationWidget.js",
+				"ext.campaignEvents.eventpage/AddToCalendarWidget.js",
 				"ext.campaignEvents.eventpage/EventQuestions.js",
 				"TimeZoneConverter.js",
 				{
@@ -751,7 +752,9 @@
 				"campaignevents-eventpage-register-dialog-retention-hours",
 				"word-separator",
 				"campaignevents-eventpage-register-dialog-answers-aggregated",
-				"campaignevents-eventpage-header-dates"
+				"campaignevents-eventpage-header-dates",
+				"campaignevents-eventpage-header-calendars",
+				"campaignevents-calendars-warning"
 			],
 			"dependencies": [
 				"ext.campaignEvents.worklistEventDiscoveryTracking",
