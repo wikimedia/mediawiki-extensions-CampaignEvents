@@ -16,6 +16,7 @@ $cfg['directory_list'] = array_merge(
 		'../../extensions/cldr',
 		'../../extensions/UserMerge',
 		'../../extensions/Wikibase',
+		'../../extensions/VisualEditor',
 	]
 );
 
@@ -31,6 +32,7 @@ $cfg['exclude_analysis_directory_list'] = array_merge(
 		'../../extensions/cldr',
 		'../../extensions/UserMerge',
 		'../../extensions/Wikibase',
+		'../../extensions/VisualEditor',
 	]
 );
 

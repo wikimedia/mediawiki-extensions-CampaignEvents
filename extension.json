@@ -108,6 +108,10 @@
 		"CampaignEventsEnableReadingListsCardElements": {
 			"description": "Flag to enable the REST endpoint that gives the quality of pages for the editing signals in the reading lists of a user, on a wiki. Experimental.",
 			"value": false
+		},
+		"CampaignEventsEnableBeforeYouGoPrompt": {
+			"description": "Flag to enable the prompt to save an article that is shown after a user leaves VisualEditor without changes, on a wiki. Experimental.",
+			"value": false
 		}
 	},
 	"ContentHandlers": {
@@ -237,6 +241,17 @@
 				"MainConfig",
 				"CampaignEventsGlobalEditCountLookup"
 			]
+		},
+		"BeforeYouGo": {
+			"class": "MediaWiki\\Extension\\CampaignEvents\\Hooks\\Handlers\\BeforeYouGoHandler",
+			"services": [
+				"MainConfig",
+				"ExtensionRegistry",
+				"CampaignEventsGlobalEditCountLookup"
+			],
+			"optional_services": [
+				"VisualEditor.VisualEditorAvailabilityLookup"
+			]
 		}
 	},
 	"Hooks": {
@@ -245,7 +260,10 @@
 		"TitleMove": "TitleMoveHandler",
 		"BeforeCreateEchoEvent": "EchoHooksHandler",
 		"GetPreferences": "GetPreferencesHandler",
-		"BeforePageDisplay": "PostEditHandler",
+		"BeforePageDisplay": [
+			"PostEditHandler",
+			"BeforeYouGo"
+		],
 		"ContentTranslationAfterPublish": "ContentTranslationPublishHandler",
 		"DeleteAccount": "UserMergeContributionUserChangesHandler",
 		"UserMergeAccountFields": "UserMergeContributionUserChangesHandler",
@@ -384,6 +402,13 @@
 		"remoteExtPath": "CampaignEvents/resources"
 	},
 	"ResourceModules": {
+		"ext.campaignEvents.beforeYouGo": {
+			"localBasePath": "resources/ext.campaignEvents.beforeYouGo",
+			"remoteExtPath": "CampaignEvents/resources/ext.campaignEvents.beforeYouGo",
+			"packageFiles": [
+				"index.js"
+			]
+		},
 		"ext.campaignEvents.readingLists": {
 			"localBasePath": "resources/ext.campaignEvents.readingLists",
 			"remoteExtPath": "CampaignEvents/resources/ext.campaignEvents.readingLists",
