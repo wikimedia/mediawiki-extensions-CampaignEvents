@@ -728,5 +728,6 @@
 	"campaignevents-calendar-meeting-url-label": "Meeting URL",
 	"campaignevents-calendar-chat-url-label": "Chat group invite link",
 	"namespaceinfo-description-ns1728": "Namespace for event pages, which describe campaign events and can have [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|event registration]] enabled",
-	"namespaceinfo-description-ns1729": "Talk pages for event pages"
+	"namespaceinfo-description-ns1729": "Talk pages for event pages",
+	"campaignevents-beforeyougo-edit-later-name": "Edit later"
 }

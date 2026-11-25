@@ -735,5 +735,6 @@
 	"campaignevents-calendar-meeting-url-label": "The label for the online meeting URL to be used in calendar integrations (iCalendar, Google Calendar, etc.).",
 	"campaignevents-calendar-chat-url-label": "The label for the chat group invite link to be used in calendar integrations (iCalendar, Google Calendar, etc.).",
 	"namespaceinfo-description-ns1728": "Description for the Event namespace, shown on [[Special:NamespaceInfo]].",
-	"namespaceinfo-description-ns1729": "Description for the Event talk namespace, shown on [[Special:NamespaceInfo]]."
+	"namespaceinfo-description-ns1729": "Description for the Event talk namespace, shown on [[Special:NamespaceInfo]].",
+	"campaignevents-beforeyougo-edit-later-name": "Name of the reading list (collection) that is created for the articles that the user saves from the prompt.\n\nThis text is saved as data: it becomes the name of a reading list that is the same on all the wikis. It is created in the interface language of the user, and the user can rename it. Do not use wikitext."
 }

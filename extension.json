@@ -124,7 +124,8 @@
 		"echo-subscriptions-email-campaign-events-notification-registration": true,
 		"echo-subscriptions-web-campaign-events-notification-registration": false,
 		"campaignevents-allow-invitations": true,
-		"campaignevents-opt-out-event-discovery": true
+		"campaignevents-opt-out-event-discovery": true,
+		"campaignevents-edit-later-list": 0
 	},
 	"GroupPermissions": {
 		"event-organizer": {
@@ -406,7 +407,15 @@
 			"localBasePath": "resources/ext.campaignEvents.beforeYouGo",
 			"remoteExtPath": "CampaignEvents/resources/ext.campaignEvents.beforeYouGo",
 			"packageFiles": [
-				"index.js"
+				"index.js",
+				"editLater.js"
+			],
+			"dependencies": [
+				"mediawiki.api",
+				"mediawiki.user"
+			],
+			"messages": [
+				"campaignevents-beforeyougo-edit-later-name"
 			]
 		},
 		"ext.campaignEvents.readingLists": {
