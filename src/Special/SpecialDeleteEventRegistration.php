@@ -21,7 +21,7 @@ class SpecialDeleteEventRegistration extends FormSpecialPage {
 
 	public const PAGE_NAME = 'DeleteEventRegistration';
 
-	private ?ExistingEventRegistration $event;
+	private ?ExistingEventRegistration $event = null;
 
 	public function __construct(
 		private readonly IEventLookup $eventLookup,
@@ -91,7 +91,9 @@ class SpecialDeleteEventRegistration extends FormSpecialPage {
 	 * @inheritDoc
 	 */
 	public function userCanExecute( User $user ): bool {
-		return $this->permissionChecker->userCanDeleteRegistration( $this->getAuthority(), $this->event );
+		// Called again by FormSpecialPage::execute() once the event is loaded
+		return !$this->event ||
+			$this->permissionChecker->userCanDeleteRegistration( $this->getAuthority(), $this->event );
 	}
 
 	/**
