@@ -173,6 +173,7 @@
 	"campaignevents-register-error-event-not-found": "لا توجد فعالية مقترنة بهذا المعرّف.",
 	"campaignevents-register-success": "أنت مسجل الآن في هذه الفعالية.",
 	"campaignevents-register-success-edit": "معلومات التسجيل الخاصة بك حُدّثت.",
+	"campaignevents-register-back-to-event-page": "عودة إلى صفحة الحدث",
 	"campaignevents-register-confirmation-top": "تأكيد التسجيل",
 	"campaignevents-register-edit-legend": "عدل التسجيل",
 	"campaignevents-register-confirmation-btn": "سجِّل",
