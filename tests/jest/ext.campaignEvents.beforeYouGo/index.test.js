@@ -72,6 +72,14 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 		mw.Api = jest.fn( () => ( { get: apiGet } ) );
 		resultListener = jest.fn();
 		mw.hook( RESULT_HOOK ).add( resultListener );
+		const stored = {};
+		mw.storage = {
+			getObject: jest.fn( ( key ) => stored[ key ] || null ),
+			setObject: jest.fn( ( key, value ) => {
+				stored[ key ] = value;
+			} )
+		};
+		mw.user.getId = jest.fn( () => 7 );
 		loadModule();
 	} );
 
@@ -226,6 +234,19 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			expect( resultListener ).toHaveBeenCalledWith( { shown: false, reason: 'already_saved' } );
 		} );
 
+		it( 'when a frequency rule blocks it', async () => {
+			await useEditorAndWait();
+			mw.notify.mockClear();
+			await useEditorAndWait();
+			expect( resultListener ).toHaveBeenLastCalledWith( { shown: false, reason: '24h_cap' } );
+		} );
+
+		it( 'when the user dismissed it', async () => {
+			loadModule().recordDismissed( 'Some_article' );
+			await useEditorAndWait();
+			expect( resultListener ).toHaveBeenCalledWith( { shown: false, reason: 'dismissed_7d' } );
+		} );
+
 		it.each( [
 			[ 'a Codex dialog', () => {
 				document.body.innerHTML = '<div role="dialog" aria-modal="true"></div>';
@@ -240,11 +261,16 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			openDialog();
 			await useEditorAndWait();
 			expect( resultListener ).toHaveBeenCalledWith( { shown: false, reason: 'other_dialog' } );
+			// A prompt that did not show does not count for the frequency caps.
+			expect( mw.storage.setObject ).not.toHaveBeenCalled();
 			document.body.className = '';
 		} );
 	} );
 
-	it( 'exports the save flow for the prompt', () => {
-		expect( loadModule().saveToEditLater ).toEqual( expect.any( Function ) );
+	it( 'exports the functions for the prompt', () => {
+		expect( loadModule() ).toEqual( expect.objectContaining( {
+			saveToEditLater: expect.any( Function ),
+			recordDismissed: expect.any( Function )
+		} ) );
 	} );
 } );

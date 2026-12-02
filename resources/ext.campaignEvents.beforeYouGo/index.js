@@ -1,6 +1,8 @@
 /* global ve */
 'use strict';
 
+const { getBlockedReason, recordShown, recordDismissed } = require( './frequencyRules.js' );
+
 // Most people who leave in less time than this opened the editor by accident (T441905).
 const MIN_MS_IN_EDITOR = 3000;
 // Gives the user time to open the editor again before the prompt shows.
@@ -78,11 +80,17 @@ async function maybeShowPrompt() {
 		reportResult( 'already_saved' );
 		return;
 	}
+	const blockedReason = getBlockedReason( mw.config.get( 'wgPageName' ) );
+	if ( blockedReason !== null ) {
+		reportResult( blockedReason );
+		return;
+	}
 	if ( document.querySelector( OTHER_DIALOG_SELECTOR ) ) {
 		reportResult( 'other_dialog' );
 		return;
 	}
 	showPrompt();
+	recordShown();
 	reportResult( null );
 }
 
@@ -169,4 +177,4 @@ mw.hook( 've.activationStart' ).add( onActivationStart );
 mw.hook( 've.activationComplete' ).add( onActivationComplete );
 mw.hook( 've.deactivationComplete' ).add( onDeactivationComplete );
 
-module.exports = require( './editLater.js' );
+module.exports = Object.assign( {}, require( './editLater.js' ), { recordDismissed } );

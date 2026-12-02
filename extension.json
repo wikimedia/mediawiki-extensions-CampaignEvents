@@ -410,12 +410,14 @@
 			"remoteExtPath": "CampaignEvents/resources/ext.campaignEvents.beforeYouGo",
 			"packageFiles": [
 				"index.js",
-				"editLater.js"
+				"editLater.js",
+				"frequencyRules.js"
 			],
 			"dependencies": [
 				"mediawiki.api",
 				"mediawiki.user",
 				"mediawiki.Title",
+				"mediawiki.storage",
 				"mediawiki.notification"
 			],
 			"messages": [
