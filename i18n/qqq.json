@@ -741,5 +741,11 @@
 	"campaignevents-calendar-chat-url-label": "The label for the chat group invite link to be used in calendar integrations (iCalendar, Google Calendar, etc.).",
 	"namespaceinfo-description-ns1728": "Description for the Event namespace, shown on [[Special:NamespaceInfo]].",
 	"namespaceinfo-description-ns1729": "Description for the Event talk namespace, shown on [[Special:NamespaceInfo]].",
-	"campaignevents-beforeyougo-edit-later-name": "Name of the reading list (collection) that is created for the articles that the user saves from the prompt.\n\nThis text is saved as data: it becomes the name of a reading list that is the same on all the wikis. It is created in the interface language of the user, and the user can rename it. Do not use wikitext."
+	"campaignevents-beforeyougo-title": "Title of the prompt that shows after a user leaves VisualEditor without changes.",
+	"campaignevents-beforeyougo-text": "Text of the prompt that shows after a user leaves VisualEditor without changes.\n\nParameters:\n* $1 - the page name of the Edit later collection, for example \"Special:Saved/123\". It is the target of the link.\n\nThe text of the link is the name of the list from {{msg-mw|campaignevents-beforeyougo-edit-later-name}}. The quotation marks show that it is the name of a collection.",
+	"campaignevents-beforeyougo-save": "Label of the primary button of the prompt. It saves the article to the Edit later collection of the user.",
+	"campaignevents-beforeyougo-dismiss": "Label of the secondary button of the prompt. It closes the prompt.",
+	"campaignevents-beforeyougo-edit-later-name": "Name of the reading list (collection) that is created for the articles that the user saves from the prompt.\n\nThis text is saved as data: it becomes the name of a reading list that is the same on all the wikis. It is created in the interface language of the user, and the user can rename it. Do not use wikitext.\n\nIt is also the text of the link to the list in {{msg-mw|campaignevents-beforeyougo-text}} and {{msg-mw|campaignevents-beforeyougo-saved}}.",
+	"campaignevents-beforeyougo-saved": "Success notification after the user saved the article from the prompt.\n\nParameters:\n* $1 - the title of the article\n* $2 - the page name of the Edit later collection, for example \"Special:Saved/123\". It is the target of the link.\n\nThe text of the link is the name of the list from {{msg-mw|campaignevents-beforeyougo-edit-later-name}}.",
+	"campaignevents-beforeyougo-failed": "Error notification when the article could not be added to the Edit later collection."
 }

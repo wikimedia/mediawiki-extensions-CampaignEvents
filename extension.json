@@ -416,12 +416,46 @@
 			"dependencies": [
 				"mediawiki.api",
 				"mediawiki.user",
-				"mediawiki.Title",
-				"mediawiki.storage",
-				"mediawiki.notification"
+				"mediawiki.storage"
 			],
 			"messages": [
 				"campaignevents-beforeyougo-edit-later-name"
+			]
+		},
+		"ext.campaignEvents.beforeYouGo.prompt": {
+			"localBasePath": "resources/ext.campaignEvents.beforeYouGo.prompt",
+			"remoteExtPath": "CampaignEvents/resources/ext.campaignEvents.beforeYouGo.prompt",
+			"class": "MediaWiki\\ResourceLoader\\CodexModule",
+			"codexComponents": [
+				"CdxButton",
+				"CdxIcon",
+				"CdxPopover"
+			],
+			"packageFiles": [
+				"index.js",
+				"BeforeYouGoPrompt.vue",
+				{
+					"name": "icons.json",
+					"callback": "MediaWiki\\ResourceLoader\\CodexModule::getIcons",
+					"callbackParam": [
+						"cdxIconBookmark"
+					]
+				}
+			],
+			"dependencies": [
+				"vue",
+				"mediawiki.Title",
+				"mediawiki.jqueryMsg",
+				"ext.campaignEvents.beforeYouGo"
+			],
+			"messages": [
+				"campaignevents-beforeyougo-title",
+				"campaignevents-beforeyougo-text",
+				"campaignevents-beforeyougo-save",
+				"campaignevents-beforeyougo-dismiss",
+				"campaignevents-beforeyougo-edit-later-name",
+				"campaignevents-beforeyougo-saved",
+				"campaignevents-beforeyougo-failed"
 			]
 		},
 		"ext.campaignEvents.readingLists": {

@@ -10,6 +10,8 @@ const PROMPT_DELAY_MS = 1000;
 // Only one dialog shows at a time: Codex dialogs, OOUI modal windows, MobileFrontend overlays.
 const OTHER_DIALOG_SELECTOR = '[aria-modal="true"], .oo-ui-windowManager-modal-active, .overlay-enabled';
 const ELIGIBLE_EXIT_HOOK = 'campaignEvents.beforeYouGo.eligibleExit';
+// A different module, so that only eligible exits load Vue and Codex.
+const PROMPT_MODULE = 'ext.campaignEvents.beforeYouGo.prompt';
 
 /** @type {{openedAt: number, changed: boolean, usedSourceMode: boolean}|null} */
 let session = null;
@@ -23,13 +25,16 @@ function isEditorOpen() {
 		location.hash.startsWith( '#/editor/' );
 }
 
-function showPrompt() {
-	// Placeholder until the prompt exists (T445498). The text is not a message, because it must
-	// not go to translatewiki.net.
-	const title = new mw.Title( mw.config.get( 'wgPageName' ) ).getPrefixedText();
-	mw.notify( 'Placeholder for the "Before you go" prompt: ' + title, {
-		tag: 'campaignevents-beforeyougo'
-	} );
+async function loadPrompt() {
+	const req = await mw.loader.using( PROMPT_MODULE );
+	return req( PROMPT_MODULE );
+}
+
+// The prompt must not show in the editor.
+function closePrompt() {
+	if ( mw.loader.getState( PROMPT_MODULE ) === 'ready' ) {
+		mw.loader.require( PROMPT_MODULE ).closePrompt();
+	}
 }
 
 // Not ext.readingLists.api: that module would then load on each eligible page view.
@@ -89,7 +94,18 @@ async function maybeShowPrompt() {
 		reportResult( 'other_dialog' );
 		return;
 	}
-	showPrompt();
+
+	let prompt;
+	try {
+		prompt = await loadPrompt();
+	} catch ( error ) {
+		mw.log( 'ext.campaignEvents.beforeYouGo: no prompt, the module failed', error );
+		return;
+	}
+	if ( isEditorOpen() ) {
+		return;
+	}
+	prompt.showPrompt();
 	recordShown();
 	reportResult( null );
 }
@@ -119,10 +135,12 @@ function onModelUpdate( model ) {
 // isEditorOpen() covers mobile.
 function onActivationStart() {
 	clearTimeout( promptTimeout );
+	closePrompt();
 }
 
 function onActivationComplete() {
 	clearTimeout( promptTimeout );
+	closePrompt();
 	const target = ve.init.target;
 	const surface = target.getSurface();
 
@@ -158,6 +176,11 @@ function onDeactivationComplete( edited ) {
 		mw.log( 'ext.campaignEvents.beforeYouGo: exit not eligible', { reason, timeInEditor } );
 		return;
 	}
+	// Load the prompt UI during the delay, so that the prompt can show at once. When a frequency
+	// rule blocks the prompt, the UI is not necessary.
+	if ( getBlockedReason( mw.config.get( 'wgPageName' ) ) === null ) {
+		mw.loader.load( PROMPT_MODULE );
+	}
 	promptTimeout = setTimeout( maybeShowPrompt, PROMPT_DELAY_MS );
 }
 
@@ -176,5 +199,11 @@ mw.hook( 'mobileFrontend.editorClosed' ).add( onMobileEditorClosed );
 mw.hook( 've.activationStart' ).add( onActivationStart );
 mw.hook( 've.activationComplete' ).add( onActivationComplete );
 mw.hook( 've.deactivationComplete' ).add( onDeactivationComplete );
+// MobileFrontend opens the editor at #/editor/<section>, maybe before ve.activationComplete.
+window.addEventListener( 'hashchange', () => {
+	if ( isEditorOpen() ) {
+		closePrompt();
+	}
+} );
 
 module.exports = Object.assign( {}, require( './editLater.js' ), { recordDismissed } );

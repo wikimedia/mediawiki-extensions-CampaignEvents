@@ -734,5 +734,11 @@
 	"campaignevents-calendar-chat-url-label": "Chat group invite link",
 	"namespaceinfo-description-ns1728": "Namespace for event pages, which describe campaign events and can have [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|event registration]] enabled",
 	"namespaceinfo-description-ns1729": "Talk pages for event pages",
-	"campaignevents-beforeyougo-edit-later-name": "Edit later"
+	"campaignevents-beforeyougo-title": "Not ready to edit?",
+	"campaignevents-beforeyougo-text": "Add this article to an \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" collection so you can easily return and contribute.",
+	"campaignevents-beforeyougo-save": "Add article",
+	"campaignevents-beforeyougo-dismiss": "Not now",
+	"campaignevents-beforeyougo-edit-later-name": "Edit later",
+	"campaignevents-beforeyougo-saved": "$1 has been added to [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "Couldn't add article"
 }

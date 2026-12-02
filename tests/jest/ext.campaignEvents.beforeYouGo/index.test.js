@@ -1,6 +1,6 @@
 'use strict';
 
-/* global global, document, location */
+/* global global, document, location, window, HashChangeEvent */
 
 const INDEX = '../../../resources/ext.campaignEvents.beforeYouGo/index.js';
 const RESULT_HOOK = 'campaignEvents.beforeYouGo.eligibleExit';
@@ -8,7 +8,7 @@ const MIN_MS_IN_EDITOR = 3000;
 const PROMPT_DELAY_MS = 1000;
 
 describe( 'ext.campaignEvents.beforeYouGo', () => {
-	let apiGet, resultListener;
+	let apiGet, resultListener, prompt;
 
 	function setTarget( { mode = 'visual', fromEditedState = false } = {} ) {
 		const listeners = {};
@@ -57,7 +57,7 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 	}
 
 	function expectNoPrompt() {
-		expect( mw.notify ).not.toHaveBeenCalled();
+		expect( prompt.showPrompt ).not.toHaveBeenCalled();
 	}
 
 	beforeEach( () => {
@@ -80,6 +80,13 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			} )
 		};
 		mw.user.getId = jest.fn( () => 7 );
+		prompt = { showPrompt: jest.fn(), closePrompt: jest.fn() };
+		mw.loader = {
+			load: jest.fn(),
+			using: jest.fn().mockResolvedValue( () => prompt ),
+			getState: jest.fn( () => 'ready' ),
+			require: jest.fn( () => prompt )
+		};
 		loadModule();
 	} );
 
@@ -94,10 +101,8 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 	describe( 'eligible exit', () => {
 		it( 'shows the placeholder and gives the result', async () => {
 			await useEditorAndWait();
-			expect( mw.notify ).toHaveBeenCalledWith(
-				'Placeholder for the "Before you go" prompt: Help:Some article',
-				{ tag: 'campaignevents-beforeyougo' }
-			);
+			expect( mw.loader.load ).toHaveBeenCalledWith( 'ext.campaignEvents.beforeYouGo.prompt' );
+			expect( prompt.showPrompt ).toHaveBeenCalled();
 			expect( resultListener ).toHaveBeenCalledWith( { shown: true } );
 		} );
 
@@ -221,6 +226,19 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			apiGet.mockRejectedValue( 'http' );
 			await useEditorAndWait();
 		} );
+
+		it( 'when the prompt module does not load', async () => {
+			mw.loader.using.mockRejectedValue( new Error( 'load' ) );
+			await useEditorAndWait();
+		} );
+
+		it( 'when the user opens the editor again while the prompt module loads', async () => {
+			mw.loader.using.mockImplementation( async () => {
+				location.hash = '#/editor/0';
+				return () => prompt;
+			} );
+			await useEditorAndWait();
+		} );
 	} );
 
 	describe( 'suppressed prompt', () => {
@@ -234,11 +252,15 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			expect( resultListener ).toHaveBeenCalledWith( { shown: false, reason: 'already_saved' } );
 		} );
 
-		it( 'when a frequency rule blocks it', async () => {
+		it( 'when a frequency rule blocks it, and does not load the prompt module', async () => {
 			await useEditorAndWait();
-			mw.notify.mockClear();
+			prompt.showPrompt.mockClear();
+			mw.loader.load.mockClear();
+			mw.loader.using.mockClear();
 			await useEditorAndWait();
 			expect( resultListener ).toHaveBeenLastCalledWith( { shown: false, reason: '24h_cap' } );
+			expect( mw.loader.load ).not.toHaveBeenCalled();
+			expect( mw.loader.using ).not.toHaveBeenCalled();
 		} );
 
 		it( 'when the user dismissed it', async () => {
@@ -264,6 +286,26 @@ describe( 'ext.campaignEvents.beforeYouGo', () => {
 			// A prompt that did not show does not count for the frequency caps.
 			expect( mw.storage.setObject ).not.toHaveBeenCalled();
 			document.body.className = '';
+		} );
+	} );
+
+	describe( 'closes the prompt', () => {
+		it.each( [ 've.activationStart', 've.activationComplete' ] )( 'on %s', ( hook ) => {
+			setTarget();
+			mw.hook( hook ).fire();
+			expect( prompt.closePrompt ).toHaveBeenCalled();
+		} );
+
+		it( 'when the mobile editor opens', () => {
+			location.hash = '#/editor/0';
+			window.dispatchEvent( new HashChangeEvent( 'hashchange' ) );
+			expect( prompt.closePrompt ).toHaveBeenCalled();
+		} );
+
+		it( 'only when the prompt module is ready', () => {
+			mw.loader.getState.mockReturnValue( 'registered' );
+			mw.hook( 've.activationStart' ).fire();
+			expect( mw.loader.require ).not.toHaveBeenCalled();
 		} );
 	} );
 
