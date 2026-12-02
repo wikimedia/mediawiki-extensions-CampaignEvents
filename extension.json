@@ -412,7 +412,9 @@
 			],
 			"dependencies": [
 				"mediawiki.api",
-				"mediawiki.user"
+				"mediawiki.user",
+				"mediawiki.Title",
+				"mediawiki.notification"
 			],
 			"messages": [
 				"campaignevents-beforeyougo-edit-later-name"
