@@ -50,7 +50,10 @@ class BeforeYouGoHandler implements BeforePageDisplayHook {
 			$out->getActionName() !== 'view' ||
 			!$title->isContentPage() ||
 			!$title->exists() ||
-			!$out->isRevisionCurrent()
+			!$out->isRevisionCurrent() ||
+			// From a diff view, VisualEditor opens with a new page load (the same check as in
+			// ve.init.mw.DesktopArticleTarget.init.js). For this reason, the prompt cannot show there.
+			$out->getRequest()->getCheck( 'diff' )
 		) {
 			return;
 		}

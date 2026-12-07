@@ -32,6 +32,7 @@ class BeforeYouGoHandlerTest extends MediaWikiUnitTestCase {
 		'isContentPage' => true,
 		'exists' => true,
 		'isRevisionCurrent' => true,
+		'isDiff' => false,
 		'isNamed' => true,
 		'visualEditorAvailable' => true,
 		'canEdit' => true,
@@ -54,7 +55,7 @@ class BeforeYouGoHandlerTest extends MediaWikiUnitTestCase {
 		$user = $this->createMock( User::class );
 		$user->method( 'isNamed' )->willReturn( $case['isNamed'] );
 
-		$request = new FauxRequest();
+		$request = new FauxRequest( $case['isDiff'] ? [ 'diff' => 'cur', 'oldid' => '1' ] : [] );
 
 		$authority = $this->createMock( Authority::class );
 		$authority->method( 'probablyCan' )->with( 'edit', $title )->willReturn( $case['canEdit'] );
@@ -109,6 +110,7 @@ class BeforeYouGoHandlerTest extends MediaWikiUnitTestCase {
 		yield 'Not a content page' => [ [ 'isContentPage' => false ], false ];
 		yield 'Page does not exist' => [ [ 'exists' => false ], false ];
 		yield 'Old revision' => [ [ 'isRevisionCurrent' => false ], false ];
+		yield 'Diff view with the current revision below' => [ [ 'isDiff' => true ], false ];
 		yield 'Not named (anonymous or temporary user)' => [ [ 'isNamed' => false ], false ];
 		yield 'VisualEditor not available for the user and page' => [ [ 'visualEditorAvailable' => false ], false ];
 		yield 'User cannot edit the page' => [ [ 'canEdit' => false ], false ];
