@@ -713,6 +713,9 @@
 	"campaignevents-worklist-content-title-with-interwiki": "Tajuk laman tidak boleh mengandungi awalan antara wiki. Sebaliknya, kumpulkan laman mengikut wiki. Tajuk yang silap: $1",
 	"campaignevents-worklist-content-title-with-fragment": "Tajuk laman tidak boleh dipautkan ke bahagian tertentu. Tajuk yang silap: $1",
 	"campaignevents-worklist-content-title-non-canonical": "Menemui tajuk yang bukan dalam bentuk berkanun: yang dapat \"$1\", yang dijangka \"$2\".",
+	"campaignevents-calendar-meeting-url-label": "URL pertemuan",
+	"campaignevents-calendar-chat-url-label": "Pautan jemputan kumpulan sembang",
 	"namespaceinfo-description-ns1728": "Ruang nama untuk laman acara, yang menerangkan acara kempen dan boleh mengaktifkan [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|pendaftaran acara]]",
-	"namespaceinfo-description-ns1729": "Laman perbincangan untuk laman acara"
+	"namespaceinfo-description-ns1729": "Laman perbincangan untuk laman acara",
+	"campaignevents-beforeyougo-edit-later-name": "Sunting nanti"
 }

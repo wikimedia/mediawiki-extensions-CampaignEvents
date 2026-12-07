@@ -4,6 +4,7 @@
 			"Eleassar"
 		]
 	},
+	"campaignevents-rest-calendar-name": "$1 dogodki",
 	"campaignevents-rest-event-not-found": "Dogodek s tem identifikatorjem ne obstaja.",
 	"campaignevents-rest-enable-registration-permission-denied": "Nimate dovoljenja za omogočanje prijav na dogodke.",
 	"campaignevents-rest-edit-page-nonlocal": "Ta prijava na dogodek je bila omogočena v naslednjem vikiju in jo je treba urejati tam:\n$1.",
@@ -20,5 +21,6 @@
 	"campaignevents-rest-register-invalid-answer": "Neveljaven odgovor na vprašanje $1",
 	"campaignevents-rest-register-for-event-nonlocal-error-message": "Prosimo, dokončajte registracijo dogodka v $1, vikiju, kjer je bil dogodek ustvarjen.",
 	"campaignevents-rest-delete-event-nonlocal-error-message": "Prosimo, izbrišite svojo registracijo dogodka v $1, vikiju, kjer je bil dogodek ustvarjen.",
-	"campaignevents-rest-email-participants-nonlocal-error-message": "Prosimo, da udeležencem pošljete e-pošto na $1, viki, kjer je bil ustvarjen dogodek."
+	"campaignevents-rest-email-participants-nonlocal-error-message": "Prosimo, da udeležencem pošljete e-pošto na $1, viki, kjer je bil ustvarjen dogodek.",
+	"campaignevents-rest-get-registration-ics-desc": "Vrne iCalendar predstavitev registracije za določeni dogodek, kar je primerno za uvoz v koledarske aplikacije. Vidnost občutljivih polj, kot je URL srečanja, je predmet preverjanja dovoljenj."
 }

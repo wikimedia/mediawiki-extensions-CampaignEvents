@@ -713,5 +713,7 @@
 	"campaignevents-worklist-content-title-not-string": "Sivujen otsikoiden on oltava merkkijonoja. Löytyi virheellinen arvo: $1",
 	"campaignevents-worklist-content-duplicated-title": "Duplikaattiotsikko löytyi wikille $1: $2",
 	"campaignevents-worklist-content-invalid-title": "Virheellinen otsikko löytyi wikille $1: $2",
+	"campaignevents-calendar-meeting-url-label": "Kokouksen verkko-osoite",
+	"campaignevents-calendar-chat-url-label": "Keskusteluryhmän kutsulinkki",
 	"namespaceinfo-description-ns1729": "Keskustelusivut tapahtumasivuille"
 }

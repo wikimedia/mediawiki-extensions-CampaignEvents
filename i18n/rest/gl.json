@@ -4,6 +4,7 @@
 			"Toliño"
 		]
 	},
+	"campaignevents-rest-calendar-name": "Eventos de $1",
 	"campaignevents-rest-event-not-found": "Non existe ningún evento con ese identificador.",
 	"campaignevents-rest-enable-registration-permission-denied": "Non tes permiso para activar as inscricións ao evento.",
 	"campaignevents-rest-edit-page-nonlocal": "As inscricións a este evento activáronse no seguinte wiki, así que hai que editalas alí: $1.",
@@ -88,6 +89,7 @@
 	"campaignevents-rest-get-registration-desc": "Devolve os detalles completos dunha única inscrición ao evento, identificada polo seu identificador numérico. A visibilidade dos campos confidenciais como os enderezos URL das reunións está suxeita a comprobacións de permisos.",
 	"campaignevents-rest-update-registration-desc": "Actualiza a inscrición existente a un evento. O usuario autenticado debe ser un organizador do evento ou ter os permisos axeitados.",
 	"campaignevents-rest-delete-registration-desc": "Elimina permanentemente a inscrición a un evento. O usuario autenticado debe ter permiso para eliminar o evento. Esta acción non se pode desfacer.",
+	"campaignevents-rest-get-registration-ics-desc": "Devolve unha representación de iCalendar da inscrición ao evento especificada, adecuada para a importación en aplicacións de calendario. A visibilidade dos campos confidenciais como os enderezos URL das reunións está suxeita a comprobacións de permisos.",
 	"campaignevents-rest-register-for-event-desc": "Inscribe o usuario autenticado actualmente como participante do evento especificado, que debe estar aloxado no wiki local.",
 	"campaignevents-rest-cancel-own-registration-desc": "Cancela a participación do usuario autenticado actualmente no evento especificado.",
 	"campaignevents-rest-get-own-registration-info-desc": "Devolve os detalles da inscrición do usuario autenticado actualmente no evento especificado, incluíndo a configuración de privacidade e as respostas enviadas ás preguntas dos participantes.",

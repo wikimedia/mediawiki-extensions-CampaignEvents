@@ -4,6 +4,7 @@
 			"Volvox"
 		]
 	},
+	"campaignevents-rest-calendar-name": "$1-Evenementer",
 	"campaignevents-rest-event-not-found": "Et gëtt keen Evenement mat dëser ID.",
 	"campaignevents-rest-enable-registration-permission-denied": "Dir sidd net berechtegt, fir Evenementsumeldungen z'aktivéieren.",
 	"campaignevents-rest-edit-page-nonlocal": "Dës Evenementsumeldung gouf op der follgender Wiki aktivéiert a sollt och do geännert ginn: $1.",

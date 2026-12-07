@@ -4,6 +4,7 @@
 			"AhmedG612"
 		]
 	},
+	"campaignevents-rest-calendar-name": "$1 dhacdo",
 	"campaignevents-rest-event-not-found": "Ma jiro dhacdo leh aqoonsigan.",
 	"campaignevents-rest-enable-registration-permission-denied": "Looma oggola inaad hawlgeliso diiwaangelinta dhacdooyinka.",
 	"campaignevents-rest-edit-page-nonlocal": "Diiwaangelinta dhacdadan waxaa laga hawlgeliyey wiki-ga soo socda, waana in halkaas lagu tafatiro: $1.",
@@ -88,6 +89,7 @@
 	"campaignevents-rest-get-registration-desc": "Waxay soo celisaa faahfaahinta buuxda ee hal diiwaangelin dhacdo oo lagu aqoonsaday aqoonsigeeda tiro ahaan. Muuqashada meelaha xogta xasaasiga ah sida URL-yada kulanka waxay ku xiran tahay hubinta oggolaanshaha.",
 	"campaignevents-rest-update-registration-desc": "Waxay cusboonaysiisaa diiwaangelinta dhacdo ee jirta. Isticmaalaha la xaqiijiyay waa inuu noqdaa qabanqaabiyaha dhacdada ama uu haystaa oggolaanshaha ku habboon.",
 	"campaignevents-rest-delete-registration-desc": "Waxay si joogto ah u tirtirtaa diiwaangelinta dhacdo. Isticmaalaha la xaqiijiyay waa inuu haystaa oggolaanshaha tirtiridda dhacdada. Ficilkan dib looma celin karo.",
+	"campaignevents-rest-get-registration-ics-desc": "Wuxuu soo celiyaa matalaad iCalendar ah oo ku saabsan diiwaangelinta dhacdada la cayimay, taas oo ku habboon in lagu soo geliyo barnaamijyada jadwalka. Muuqashada xogta xasaasiga ah sida xiriiriyeyaasha kulanka waxay ku xiran tahay hubinta oggolaanshaha.",
 	"campaignevents-rest-register-for-event-desc": "Waxay isticmaalaha hadda la xaqiijiyay u diiwaangelisaa ka qaybgale ahaan dhacdada la cayimay, taas oo ay tahay in lagu qabto wikiga maxalliga ah.",
 	"campaignevents-rest-cancel-own-registration-desc": "Waxay baajisaa ka qaybgalka isticmaalaha hadda la xaqiijiyay ee dhacdada la cayimay.",
 	"campaignevents-rest-get-own-registration-info-desc": "Waxay soo celisaa faahfaahinta diiwaangelinta isticmaalaha hadda la xaqiijiyay ee dhacdada la cayimay, oo ay ku jiraan dejinta asturnaanta iyo jawaab kasta oo laga bixiyay su'aalaha ka qaybgalayaasha.",

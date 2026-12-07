@@ -399,5 +399,6 @@
 	"campaignevents-goal-progress-metric-total_articles_edited": "$1টি {{PLURAL:$1|নিবন্ধ}} সম্পাদনা করা",
 	"campaignevents-goal-progress-metric-total_edits": "$1টি {{PLURAL:$1|সম্পাদনা}}",
 	"campaignevents-goal-progress-metric-total_bytes_added": "$1 {{PLURAL:$1|বাইট}} যোগ হয়েছে",
-	"campaignevents-goal-progress-metric-total_links_added": "$1টি {{PLURAL:$1|লিঙ্ক}} যোগ হয়েছে"
+	"campaignevents-goal-progress-metric-total_links_added": "$1টি {{PLURAL:$1|লিঙ্ক}} যোগ হয়েছে",
+	"campaignevents-calendar-chat-url-label": "চ্যাট গ্রুপের আমন্ত্রণ লিঙ্ক"
 }

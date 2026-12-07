@@ -4,6 +4,7 @@
 			"TomatoCake"
 		]
 	},
+	"campaignevents-rest-calendar-name": "$1 Veranstaltungen",
 	"campaignevents-rest-event-not-found": "Es gibt keine Veranstaltung mit dieser ID.",
 	"campaignevents-rest-enable-registration-permission-denied": "Du bist nicht berechtigt, die Registrierung von Veranstaltungen zu aktivieren.",
 	"campaignevents-rest-edit-page-nonlocal": "Diese Veranstaltungsanmeldung wurde auf dem folgenden Wiki aktiviert und sollte dort bearbeitet werden: $1.",
