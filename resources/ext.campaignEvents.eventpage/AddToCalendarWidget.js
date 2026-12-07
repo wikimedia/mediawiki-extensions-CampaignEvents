@@ -35,6 +35,7 @@
 			{
 				label: mw.msg( 'campaignevents-eventpage-header-calendars' ),
 				indicator: 'down',
+				framed: false,
 				flags: [ 'progressive' ],
 				menu: {
 					horizontalPosition: 'start',
