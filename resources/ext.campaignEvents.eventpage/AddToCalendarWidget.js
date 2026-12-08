@@ -12,14 +12,9 @@
 	 * @constructor
 	 */
 	function AddToCalendarWidget( calendarLinks, config ) {
-		const getLink = function ( href ) {
-			return $( '<a>' ).attr( 'href', href ).attr( 'target', '_blank' );
-		};
-
 		const items = calendarLinks.map(
 			( calendar ) => new OO.ui.MenuOptionWidget( {
-				$element: getLink( calendar.url ),
-				data: 'edit',
+				data: calendar.url,
 				label: calendar.name
 			} )
 		);
@@ -47,6 +42,11 @@
 
 		AddToCalendarWidget.super.call( this, config );
 		this.$element.addClass( 'ext-campaignevents-eventpage-add-to-calendar-btn' );
+		// Open the link from the menu's 'choose' event: the menu hides itself on mouseup, so a
+		// native <a> click would never fire with a mouse (it only worked with touch).
+		this.getMenu().on( 'choose', ( item ) => {
+			window.open( item.getData(), '_blank', 'noopener' );
+		} );
 	}
 
 	OO.inheritClass( AddToCalendarWidget, OO.ui.ButtonMenuSelectWidget );
