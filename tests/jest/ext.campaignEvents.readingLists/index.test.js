@@ -86,10 +86,17 @@ async function settle() {
 }
 
 describe( 'ext.campaignEvents.readingLists', () => {
-	let root, appRoot;
+	let root, appRoot, experiment, assignedGroup;
 
 	beforeEach( () => {
 		jest.useFakeTimers();
+		// By default, the user is in the treatment group. A test can change this.
+		assignedGroup = 'treatment';
+		experiment = {
+			sendExposure: jest.fn(),
+			isAssignedGroup: jest.fn( ( group ) => group === assignedGroup )
+		};
+		mw.testKitchen = { getExperiment: jest.fn( async () => experiment ) };
 		mw.config.get.mockImplementation( ( key ) => ( {
 			wgWikiID: 'localwiki',
 			wgCanonicalServer: 'https://local.example',
@@ -115,11 +122,13 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	afterEach( () => {
 		root.remove();
 		jest.useRealTimers();
+		jest.restoreAllMocks();
 		delete mw.Title;
+		delete mw.testKitchen;
 	} );
 
 	it( 'shows a chip above the title of each card that is added after load', async () => {
-		init( root );
+		await init( root );
 		// ReadingLists adds its cards after its API requests.
 		mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ), localItem( 2, 'Otters' ) ] );
 		await settle();
@@ -131,7 +140,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'shows a view count below the title of a card without a description', async () => {
-		init( root );
+		await init( root );
 		mountReadingLists( appRoot, [ localItem( 1, 'Otters' ) ] );
 		await settle();
 
@@ -141,7 +150,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'shows no view count for a page without views', async () => {
-		init( root );
+		await init( root );
 		mountReadingLists( appRoot, [ localItem( 1, 'Stoats' ) ] );
 		await settle();
 
@@ -151,7 +160,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'asks useQuality() for the pages of this wiki only', async () => {
-		init( root );
+		await init( root );
 		mountReadingLists( appRoot, [
 			localItem( 1, 'Beavers' ),
 			{ id: 2, url: 'https://other.example/wiki/Otters', title: 'Otters' }
@@ -170,7 +179,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'keeps the chip above the title and the view count below the description', async () => {
-		init( root );
+		await init( root );
 		const { items } = mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ) ] );
 		await settle();
 
@@ -191,7 +200,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'follows the cards that are added and removed', async () => {
-		init( root );
+		await init( root );
 		const { items } = mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ), localItem( 2, 'Otters' ) ] );
 		await settle();
 
@@ -207,7 +216,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'shows the chips of the new list after a route change', async () => {
-		init( root );
+		await init( root );
 		const first = mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ) ] );
 		await settle();
 
@@ -220,7 +229,7 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'removes the chip when a card shows a page on another wiki', async () => {
-		init( root );
+		await init( root );
 		const { items } = mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ) ] );
 		await settle();
 
@@ -232,10 +241,75 @@ describe( 'ext.campaignEvents.readingLists', () => {
 	} );
 
 	it( 'shows no chip for a page without a band', async () => {
-		init( root );
+		await init( root );
 		mountReadingLists( appRoot, [ localItem( 1, 'Unknown' ) ] );
 		await settle();
 
 		expect( root.querySelectorAll( CHIP ) ).toHaveLength( 0 );
+	} );
+
+	describe( 'A/B test', () => {
+		it( 'sends the exposure only when a card that can get signals is on screen', async () => {
+			await init( root );
+			await settle();
+			expect( experiment.sendExposure ).not.toHaveBeenCalled();
+
+			// The card of a page on another wiki cannot get signals.
+			const { items } = mountReadingLists(
+				appRoot,
+				[ { id: 1, url: 'https://other.example/wiki/Otters', title: 'Otters' } ]
+			);
+			await settle();
+			expect( experiment.sendExposure ).not.toHaveBeenCalled();
+
+			items.push( localItem( 2, 'Beavers' ) );
+			await settle();
+			expect( experiment.sendExposure ).toHaveBeenCalledTimes( 1 );
+		} );
+
+		it( 'sends no exposure for a card without a title', async () => {
+			await init( root );
+			const card = document.createElement( 'a' );
+			card.className = 'cdx-card';
+			card.href = 'https://local.example/wiki/Beavers';
+			appRoot.appendChild( card );
+			await settle();
+
+			expect( experiment.sendExposure ).not.toHaveBeenCalled();
+			expect( root.querySelectorAll( HOST ) ).toHaveLength( 0 );
+		} );
+
+		it( 'sends the exposure once in the treatment group, and keeps the signals up to date', async () => {
+			await init( root );
+			const { items } = mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ) ] );
+			await settle();
+
+			items.push( localItem( 2, 'Otters' ) );
+			await settle();
+
+			expect( experiment.sendExposure ).toHaveBeenCalledTimes( 1 );
+			expect( chipTitles( root ) ).toEqual( [ 'Beavers', 'Otters' ] );
+		} );
+
+		it.each( [
+			[ 'the control group', 'control' ],
+			[ 'no group', null ]
+		] )( 'sends the exposure and changes nothing for a user in %s', async ( desc, group ) => {
+			assignedGroup = group;
+			const disconnect = jest.spyOn( MutationObserver.prototype, 'disconnect' );
+			await init( root );
+			// The module keeps the observer until it sends the exposure.
+			await settle();
+			expect( disconnect ).not.toHaveBeenCalled();
+
+			mountReadingLists( appRoot, [ localItem( 1, 'Beavers' ) ] );
+			await settle();
+
+			expect( experiment.sendExposure ).toHaveBeenCalledTimes( 1 );
+			expect( disconnect ).toHaveBeenCalledTimes( 1 );
+			expect( root.querySelectorAll( HOST ) ).toHaveLength( 0 );
+			expect( root.querySelectorAll( VIEWS_HOST ) ).toHaveLength( 0 );
+
+		} );
 	} );
 } );
