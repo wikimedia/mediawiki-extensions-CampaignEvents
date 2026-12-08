@@ -1,0 +1,24 @@
+{
+	"@metadata": {
+		"authors": [
+			"Vajotwo"
+		]
+	},
+	"campaignevents-rest-event-not-found": "No ghe xe nissun evento co sto ID.",
+	"campaignevents-rest-enable-registration-permission-denied": "No te ghè el permesso de ativar łe rejistrasion par i eventi.",
+	"campaignevents-rest-edit-page-nonlocal": "Sta rejistrasion par l'evento ła xe stà ativada so sta wiki e ła ga da èser canbiada là: $1.",
+	"campaignevents-rest-delete-already-deleted": "Sta rejistrasion par l'evento ła xe xà scansełada.",
+	"campaignevents-rest-user-not-found": "No ghe xe nissuna utensa co sto ID sentrałe.",
+	"campaignevents-rest-get-registration-deleted": "Sta rejistrasion par l'evento ła xe stà scansełada.",
+	"campaignevents-rest-remove-participants-invalid-users-ids": "El paràmetro 'user_ids' el ga da èser un array de ID de łe utense, o null (par cavar tute łe utense)",
+	"campaignevents-rest-remove-participants-nonlocal-error-message": "Cava i partesipanti su $1, ła wiki indove che l'evento el xe stà creà.",
+	"campaignevents-rest-list-participants-empty-filter": "El filtro del nome de l'utensa, se specificà, el ga da èser na stringa mìa voda.",
+	"campaignevents-rest-list-participants-cannot-see-private": "No te si autorixà a vardar i partesipanti rejistrà in privato par sto evento.",
+	"campaignevents-rest-set-organizers-empty-list": "<var>organizer_usernames</var> el ga da èser un array de nomi de łe utense e no'l pol èser vodo",
+	"campaignevents-rest-set-organizers-nonlocal-error-message": "Inposta i organixadori su $1, ła wiki indove che l'evento el xe stà creà.",
+	"campaignevents-rest-get-registration-info-notparticipant": "No te stè partesipando a sto evento.",
+	"campaignevents-rest-register-invalid-answer": "Risposta mìa vàłida a ła domanda $1",
+	"campaignevents-rest-register-for-event-nonlocal-error-message": "Conpleta ła to rejistrasion par l'evento su $1, ła wiki indove che l'evento el xe stà creà.",
+	"campaignevents-rest-delete-event-nonlocal-error-message": "Scanseła ła rejistrasion del to evento su $1, ła wiki indove che l'evento el xe stà creà.",
+	"campaignevents-rest-email-participants-nonlocal-error-message": "Manda na mail ai partesipanti su $1, ła wiki indove che l'evento el xe stà creà."
+}

@@ -1,9 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"Ucukor"
+			"Ucukor",
+			"Artsiom91"
 		]
 	},
 	"campaignevents-eventslist-delete-dialog-cancel": "Скасаваць",
-	"campaignevents-event-details-remove-participant-cancel-btn": "Скасаваць"
+	"campaignevents-event-details-remove-participant-cancel-btn": "Скасаваць",
+	"echo-category-title-campaign-events-notification-registration": "Рэгістрацыя на мерапрыемства",
+	"echo-pref-tooltip-campaign-events-notification-registration": "Паведаміць мне, калі я рэгіструюся на мерапрыемства, дзе выкарыстоўваецца інструмент Event Registration."
 }

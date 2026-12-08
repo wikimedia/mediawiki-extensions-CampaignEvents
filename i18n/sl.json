@@ -454,7 +454,7 @@
 	"myinvitationlists": "Vaši seznami povabil",
 	"campaignevents-invitations-pager-status-editors": "$1 {{PLURAL:$1|najden urejevalec|najdena urejevalca|najdeni urejevalci|najdenih urejevalcev}}",
 	"campaignevents-invitations-pager-status-processing": "Obdelovanje ...",
-	"campaignevents-myinvitationslist-empty-text": "Odkrijte nove udeležence za svoj projekt ali dogodek. Navedite seznam člankov, ki pokrivajo teme vaše dejavnosti. Nato boste prejeli seznam povabil urednikov, ki bi se morda želeli pridružiti vašemu projektu ali dogodku.",
+	"campaignevents-myinvitationslist-empty-text": "Odkrijte nove udeležence za svoj projekt ali dogodek. Navedite seznam člankov, ki pokrivajo teme vaše dejavnosti. Nato boste prejeli seznam povabil urejevalcev, ki bi se morda želeli pridružiti vašemu projektu ali dogodku.",
 	"campaignevents-myinvitationslist-generate-button": "Ustvari nov seznam povabil",
 	"campaignevents-myinvitationslist-new-button": "Novo",
 	"campaignevents-invitation-list-error-empty-name": "Vnesite ime seznama povabil.",
