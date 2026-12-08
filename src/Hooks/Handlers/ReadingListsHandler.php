@@ -28,7 +28,7 @@ use MediaWiki\SpecialPage\Hook\SpecialPageBeforeExecuteHook;
  */
 class ReadingListsHandler implements SpecialPageBeforeExecuteHook {
 	/** The number of global edits that a user must have to see the editing signals. */
-	public const MIN_GLOBAL_EDITS = 3;
+	public const MIN_GLOBAL_EDITS = 1;
 
 	/** The canonical name of the ReadingLists special page. */
 	public const SPECIAL_PAGE_NAME = 'Saved';

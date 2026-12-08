@@ -12,6 +12,9 @@
  *
  * Only pages of this wiki get signals. The card of a page on another wiki gets nothing, because
  * the browser cannot get the wiki ID of another host.
+ *
+ * This module must only be loaded when CampaignEventsEnableReadingListsCardElements is true,
+ * and shows signals depending on whether the user is enrolled in the A/B test.
  */
 const { createMwApp, Fragment, h, ref, shallowRef, Teleport } = require( 'vue' );
 const { ArticleSignals, ImpactChip, ViewCount, useQuality, usePageData } =
@@ -34,6 +37,8 @@ const QUALITY_PATH = '/campaignevents/v0/pages/quality';
 
 /** Time to wait after the last DOM change, in ms, so that one render gives one update. */
 const SETTLE_TIME = 100;
+
+const EXPERIMENT_NAME = 'de1-2-signals-on-collections';
 
 /**
  * The prefixed title of a page on this wiki, from the URL of the page.
@@ -68,7 +73,7 @@ function localTitleFromUrl( href ) {
 }
 
 /**
- * The cards on screen that are pages of this wiki, in DOM order.
+ * The cards on screen that have a title and are pages of this wiki, in DOM order.
  *
  * @param {HTMLElement} root
  * @return {Array<{link: HTMLElement, article: Object}>} Each article has the fields that
@@ -78,6 +83,10 @@ function readCards( root ) {
 	const wiki = mw.config.get( 'wgWikiID' );
 	const found = [];
 	Array.from( root.querySelectorAll( CARD ) ).forEach( ( link ) => {
+		if ( !link.querySelector( CARD_TITLE ) ) {
+			// Not a card that this module knows about, skip.
+			return;
+		}
 		const title = localTitleFromUrl( link.getAttribute( 'href' ) );
 		if ( title ) {
 			// A page of this wiki, so usePageData() reads it from the local API.
@@ -115,7 +124,7 @@ function placeBeside( host, reference, after ) {
  *
  * @param {HTMLElement} root
  */
-function init( root ) {
+async function init( root ) {
 	const articles = ref( [] );
 	const { qualityFor } = useQuality( QUALITY_PATH, articles );
 	const { pageDataFor } = usePageData( articles );
@@ -204,17 +213,16 @@ function init( root ) {
 	}
 
 	/**
-	 * The elements of this module in the card, in their places. Makes them when necessary.
+	 * The elements of this module in the card, in their places. Makes them when necessary. Must
+	 * only be called on cards with a title.
 	 *
 	 * @param {HTMLElement} link
-	 * @return {{key: number, hosts: Object<string, HTMLElement>}|null} Null when the card has no
-	 *  title
+	 * @return {{key: number, hosts: Object<string, HTMLElement>}}
 	 */
 	function hostsFor( link ) {
 		const title = link.querySelector( CARD_TITLE );
 		if ( !title ) {
-			// Not the card that this module knows. Add nothing.
-			return null;
+			throw new Error( 'Called for a card without title' );
 		}
 		let entry = entries.get( link );
 		const inCard = ( element ) => link.contains( entry.hosts[ element.name ] );
@@ -248,13 +256,35 @@ function init( root ) {
 	 */
 	const signature = ( list ) => list.map( ( card ) => card.key + '|' + card.article.title ).join( '\n' );
 
+	const experiment = await mw.testKitchen.getExperiment( EXPERIMENT_NAME );
+
+	let exposureSent = false;
+	// eslint-disable-next-line prefer-const -- https://github.com/wikimedia/eslint-config-wikimedia/issues/698
+	let mutationObserver;
+
 	function update() {
-		const next = [];
-		readCards( root ).forEach( ( { link, article } ) => {
-			const entry = hostsFor( link );
-			if ( entry ) {
-				next.push( { key: entry.key, link, hosts: entry.hosts, article } );
+		const eligibleCardsOnPage = readCards( root );
+
+		if ( !exposureSent && eligibleCardsOnPage.length ) {
+			// Wait to send an exposure until we find eligible cards on the page, to make sure
+			// it's uniform across both cohorts (otherwise we would still expose if cards then fail
+			// to load, or simply if there are none).
+			experiment.sendExposure();
+			exposureSent = true;
+		}
+
+		if ( !experiment.isAssignedGroup( 'treatment' ) ) {
+			// No changes to apply. If exposure was already sent, we can also stop observing.
+			if ( exposureSent ) {
+				mutationObserver.disconnect();
 			}
+			return;
+		}
+
+		const next = [];
+		eligibleCardsOnPage.forEach( ( { link, article } ) => {
+			const entry = hostsFor( link );
+			next.push( { key: entry.key, link, hosts: entry.hosts, article } );
 		} );
 
 		// Remove the elements of a card that no longer gets them: for example, the card now
@@ -283,7 +313,8 @@ function init( root ) {
 	// goes to another list, because the router changes the view without a page load. A card
 	// can also show another page, with a new link. The elements of this module also change the
 	// DOM, but then the cards are the same, and update() changes nothing.
-	new MutationObserver( mw.util.debounce( update, SETTLE_TIME ) ).observe( root, {
+	mutationObserver = new MutationObserver( mw.util.debounce( update, SETTLE_TIME ) );
+	mutationObserver.observe( root, {
 		childList: true,
 		subtree: true,
 		attributes: true,
@@ -294,7 +325,9 @@ function init( root ) {
 
 const contentRoot = document.querySelector( ROOT );
 if ( contentRoot ) {
-	init( contentRoot );
+	mw.loader.using( 'ext.testKitchen' )
+		.then( () => init( contentRoot ) )
+		.catch( ( e ) => mw.log( `Cannot add signals to reading lists: ${ e }` ) );
 }
 
 module.exports = { init };

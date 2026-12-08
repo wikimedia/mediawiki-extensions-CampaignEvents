@@ -106,7 +106,7 @@
 			"value": false
 		},
 		"CampaignEventsEnableReadingListsCardElements": {
-			"description": "Flag to enable the REST endpoint that gives the quality of pages for the editing signals in the reading lists of a user, on a wiki. Experimental.",
+			"description": "Flag to enable editing signals in the reading lists on Special:Saved. If false, signals are never shown. If true, they are shown for users in the treatment group of the corresponding TestKitchen experiment.",
 			"value": false
 		},
 		"CampaignEventsEnableBeforeYouGoPrompt": {
