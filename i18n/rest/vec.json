@@ -4,6 +4,7 @@
 			"Vajotwo"
 		]
 	},
+	"campaignevents-rest-calendar-name": "Eventi de $1",
 	"campaignevents-rest-event-not-found": "No ghe xe nissun evento co sto ID.",
 	"campaignevents-rest-enable-registration-permission-denied": "No te ghè el permesso de ativar łe rejistrasion par i eventi.",
 	"campaignevents-rest-edit-page-nonlocal": "Sta rejistrasion par l'evento ła xe stà ativada so sta wiki e ła ga da èser canbiada là: $1.",
@@ -88,6 +89,7 @@
 	"campaignevents-rest-get-registration-desc": "Restituise tuti i detaji de na sìngoła rejistrasion par un evento identificada dal so ID numèrego. Ła vizibiłità dei canpi sensìbiłi, come i URL de łe riunion, ła dipende dal controło dei permessi.",
 	"campaignevents-rest-update-registration-desc": "Ajorna na rejistrasion par un evento esistente. L'utensa autenticada ła ga da èser organixadora de l'evento o aver i permessi adeguà.",
 	"campaignevents-rest-delete-registration-desc": "Scanseła definitivamente na rejistrasion par un evento. L'utensa autenticada ła ga da aver el permesso de scansełar l'evento. No se pol anułar sta asion.",
+	"campaignevents-rest-get-registration-ics-desc": "El restituise na raprexentasion iCalendar de ła registrasion a l'evento spesifegà, adata par èsar inportà inte łe aplicasion de całendario. Ła vixibiłità dei canpi sensìbiłi, cofà i URL de łe riunion, ła xe sogeta a controłi dei parmessi.",
 	"campaignevents-rest-register-for-event-desc": "Rejistra l'utensa autenticada al momento come partesipante a l'evento indicà, che el ga da èser ospità so ła wiki locale.",
 	"campaignevents-rest-cancel-own-registration-desc": "Anuła ła partesipasion de l'utensa autenticada al momento a l'evento indicà.",
 	"campaignevents-rest-get-own-registration-info-desc": "Restituise i detaji de ła rejistrasion de l'utensa autenticada al momento a l'evento indicà, comprexa l'inpostasion de privacy e łe eventuali risposte a łe domande par i partesipanti.",
