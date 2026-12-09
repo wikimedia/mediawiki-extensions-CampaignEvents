@@ -21,5 +21,8 @@
 	"campaignevents-rest-delete-event-nonlocal-error-message": "Poista tapahtumailmoittautumisesi sivustolla $1, jossa tapahtuma on luotu.",
 	"campaignevents-rest-email-participants-nonlocal-error-message": "Lähetä sähköpostia osallistujille sivustolla $1, jossa tapahtuma on luotu.",
 	"campaignevents-rest-contribution-not-found": "Tällä tunnisteella ei ole muokkausta.",
-	"campaignevents-rest-delete-contribution-permission-denied": "Sinulla ei ole oikeutta poistaa tätä muokkausta."
+	"campaignevents-rest-delete-contribution-permission-denied": "Sinulla ei ole oikeutta poistaa tätä muokkausta.",
+	"campaignevents-rest-response-404-user-not-found": "Määriteltyä käyttäjää ei ole olemassa.",
+	"campaignevents-rest-response-404-not-participant": "Tapahtumailmoittautumista ei ole olemassa tai nykyinen käyttäjä ei ole ilmoittautunut siihen.",
+	"campaignevents-rest-response-404-contribution-not-found": "Määriteltyä muokkaustapahtumaa ei ole olemassa."
 }
