@@ -234,6 +234,7 @@
 	"campaignevents-eventpage-header-participation-options-online": "Onlayn tədbir",
 	"campaignevents-eventpage-header-participation-options-online-and-in-person": "Onlayn və oflayn tədbir",
 	"campaignevents-eventpage-header-timezone": "<strong>Saat qurşağı:</strong> $1",
+	"campaignevents-eventpage-header-calendars": "Təqvimə əlavə et",
 	"campaignevents-eventpage-header-dates-label": "Başlama və bitmə vaxtı",
 	"campaignevents-eventpage-header-participants": "$1 {{PLURAL:$1|iştirakçı}}",
 	"campaignevents-eventpage-header-participants-label": "İştirakçıların sayı",
@@ -374,6 +375,7 @@
 	"campaignevents-event-details-search-participants-placeholder": "İştirakçılarda axtar",
 	"campaignevents-event-details-organizers-view-more": "Daha çox baxın",
 	"campaignevents-event-details-organizers-noscript": "Təşkilatçıların tam siyahısını görmək üçün JavaScript-i aktiv etməlisiniz.",
+	"campaignevents-calendars-warning": "Bu tədbiri təqviminizə əlavə etmək, detalları üçüncü tərəf xidmətləri ilə paylaşa bilər. Daha çox məlumat üçün təqviminizin məxfilik şərtlərinə baxın.",
 	"campaignevents-tracking-tool-p&e-dashboard-name": "Proqramlar və Tədbirlər Paneli",
 	"campaignevents-tracking-tool-http-error": "İzləmə alətlərini emal etməyə çalışarkən naməlum xəta baş verdi.",
 	"campaignevents-tracking-tool-wikiedu-config-error": "Sayt konfiqurasiyası probleminə görə $1nə qoşulmaq mümkün deyil.",
@@ -401,6 +403,7 @@
 	"campaignevents-notification-registration-details-dates-header": "Tarix və vaxt",
 	"campaignevents-notification-registration-details-dates": "$1 - $4",
 	"campaignevents-notification-registration-details-dates-timezone": "<strong>Saat qurşağı:</strong> $1",
+	"campaignevents-notification-registration-details-calendars": "<strong>Təqvimə əlavə et:</strong> $1",
 	"campaignevents-notification-registration-details-participation-options-header": "İştirak seçimləri",
 	"campaignevents-notification-registration-details-participation-option-online-header": "Onlayn tədbir",
 	"campaignevents-notification-registration-details-participation-option-in-person-header": "Oflayn tədbir",
@@ -410,6 +413,8 @@
 	"campaignevents-notification-registration-event-page-link": "Tədbir səhifəsinə bax",
 	"campaignevents-notification-registration-chat-link": "Qrup söhbətinə qoşul",
 	"campaignevents-notification-registration-collaboration-list-link": "Vikilərdə daha çox tədbir və icma tapmaq üçün <strong>[[Special:AllEvents|Əməkdaşlıq Siyahısına]]</strong> daxil olun.",
+	"campaignevents-calendar-integration-ics": "Təqvim dəvətnaməsini (.ics) yüklə",
+	"campaignevents-calendar-integration-google": "Google Təqvim",
 	"campaignevents-event-details-email-recipients-label": "Qəbul edənlər",
 	"campaignevents-event-details-email-recipients-link-text": "Qəbul edən əlavə et",
 	"campaignevents-event-details-email-subject-label": "Mövzu",
@@ -713,6 +718,9 @@
 	"campaignevents-worklist-content-title-with-interwiki": "Səhifə başlıqlarında interviki prefiksi olmamalıdır. Bunun əvəzinə səhifələri vikiyə görə qruplaşdırın. Bəhs olunan başlıq: $1",
 	"campaignevents-worklist-content-title-with-fragment": "Səhifə başlıqları müəyyən bölmələrə keçid verməməlidir. Bəhs olunan başlıq: $1",
 	"campaignevents-worklist-content-title-non-canonical": "Kanonik formada olmayan bir başlıq tapıldı: \"$1\" göstərilib amma \"$2\" gözlənilirdi.",
+	"campaignevents-calendar-meeting-url-label": "Görüş URL-si",
+	"campaignevents-calendar-chat-url-label": "Söhbət qrupu dəvət linki",
 	"namespaceinfo-description-ns1728": "Tədbirləri təsvir edən və [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|tədbir qeydiyyatı]] aktivləşdirilə bilən tədbir səhifələri üçün ad fəzası",
-	"namespaceinfo-description-ns1729": "Tədbir səhifələri üçün müzakirə səhifələri"
+	"namespaceinfo-description-ns1729": "Tədbir səhifələri üçün müzakirə səhifələri",
+	"campaignevents-beforeyougo-edit-later-name": "Daha sonra redaktə et"
 }
