@@ -220,6 +220,7 @@ class GetWorklistPagesHandlerTest extends MediaWikiIntegrationTestCase {
 	public function testRun__foreignApiUrl( array $scriptPaths, string $expectedUrl ): void {
 		$conf = new SiteConfiguration();
 		$conf->suffixes = [ 'wiki' ];
+		$conf->wikis = [ 'resolvedwiki' ];
 		$conf->settings = [
 			'wgServer' => [ 'resolvedwiki' => '//resolved.example.org' ],
 			'wgCanonicalServer' => [ 'resolvedwiki' => 'https://resolved.example.org' ],
