@@ -4,17 +4,22 @@ declare( strict_types=1 );
 
 namespace MediaWiki\Extension\CampaignEvents\Calendars;
 
-use MediaWiki\Config\Config;
+use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Extension\CampaignEvents\Event\ExistingEventRegistration;
 use MediaWiki\Extension\CampaignEvents\Formatters\EventFormatter;
 use MediaWiki\MainConfigNames;
 use Wikimedia\Message\ITextFormatter;
 
 readonly class IcsCalendarIntegration implements ICalendarIntegration {
+	public const CONSTRUCTOR_OPTIONS = [
+		MainConfigNames::CanonicalServer,
+		MainConfigNames::RestPath,
+	];
 
 	public function __construct(
-		private Config $config
+		private ServiceOptions $options
 	) {
+		$options->assertRequiredOptions( self::CONSTRUCTOR_OPTIONS );
 	}
 
 	/**
@@ -33,8 +38,8 @@ readonly class IcsCalendarIntegration implements ICalendarIntegration {
 		ITextFormatter $textFormatter,
 		bool $includePrivateData = false,
 	): string {
-		return $this->config->get( MainConfigNames::CanonicalServer )
-			. wfScript( 'rest' )
+		return $this->options->get( MainConfigNames::CanonicalServer )
+			. $this->options->get( MainConfigNames::RestPath )
 			. '/campaignevents/v0/event_registration/'
 			. $eventRegistration->getID()
 			. '/event.ics';

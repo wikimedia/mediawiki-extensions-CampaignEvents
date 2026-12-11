@@ -6,6 +6,7 @@ namespace MediaWiki\Extension\CampaignEvents\Tests\Unit\Calendars;
 
 use DateTimeZone;
 use MediaWiki\Config\HashConfig;
+use MediaWiki\Config\ServiceOptions;
 use MediaWiki\Extension\CampaignEvents\Address\Address;
 use MediaWiki\Extension\CampaignEvents\Calendars\IcsCalendarIntegration;
 use MediaWiki\Extension\CampaignEvents\Event\EventRegistration;
@@ -23,10 +24,17 @@ use Wikimedia\Message\ITextFormatter;
  */
 class IcsCalendarIntegrationTest extends MediaWikiUnitTestCase {
 	private const SERVER = 'https://wiki.example.org';
+	private const REST_PATH = '/w/rest.php';
 
 	private function getIntegration(): IcsCalendarIntegration {
 		return new IcsCalendarIntegration(
-			new HashConfig( [ MainConfigNames::CanonicalServer => self::SERVER ] )
+			new ServiceOptions(
+				IcsCalendarIntegration::CONSTRUCTOR_OPTIONS,
+				new HashConfig( [
+					MainConfigNames::CanonicalServer => self::SERVER,
+					MainConfigNames::RestPath => self::REST_PATH,
+				] )
+			)
 		);
 	}
 
@@ -72,7 +80,7 @@ class IcsCalendarIntegrationTest extends MediaWikiUnitTestCase {
 	 */
 	public function testGetEventCalendarUrl( int $eventID, bool $includePrivateData ) {
 		$this->assertSame(
-			self::SERVER . wfScript( 'rest' ) . "/campaignevents/v0/event_registration/$eventID/event.ics",
+			self::SERVER . self::REST_PATH . "/campaignevents/v0/event_registration/$eventID/event.ics",
 			$this->getIntegration()->getEventCalendarUrl(
 				self::makeEvent( $eventID ),
 				$this->createMock( EventFormatter::class ),

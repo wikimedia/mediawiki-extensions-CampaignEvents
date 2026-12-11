@@ -291,7 +291,10 @@ return [
 	CalendarIntegrationFactory::SERVICE_NAME =>
 		static function ( MediaWikiServices $services ): CalendarIntegrationFactory {
 			return new CalendarIntegrationFactory(
-				$services->getMainConfig()
+				new ServiceOptions(
+					CalendarIntegrationFactory::CONSTRUCTOR_OPTIONS,
+					$services->getMainConfig()
+				)
 			);
 		},
 	PolicyMessagesLookup::SERVICE_NAME => static function ( MediaWikiServices $services ): PolicyMessagesLookup {
