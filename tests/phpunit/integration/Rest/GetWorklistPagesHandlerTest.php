@@ -17,6 +17,7 @@ use MediaWiki\Page\ExistingPageRecord;
 use MediaWiki\Page\PageStore;
 use MediaWiki\Page\PageStoreFactory;
 use MediaWiki\Rest\HttpException;
+use MediaWiki\Rest\LocalizedHttpException;
 use MediaWiki\Rest\RequestData;
 use MediaWiki\Tests\Rest\Handler\HandlerTestTrait;
 use MediaWiki\Utils\MWTimestamp;
@@ -385,8 +386,20 @@ class GetWorklistPagesHandlerTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( [ 'wikis' => [], 'pages' => [], 'pagination_offsets' => [] ], $respData );
 	}
 
+	public function testRun__limitAboveMaximumIsRejected(): void {
+		$lookup = $this->createMock( IWorklistPagesLookup::class );
+		$lookup->expects( $this->never() )->method( 'getWorklistPages' );
+
+		$this->expectException( LocalizedHttpException::class );
+		$this->expectExceptionCode( 400 );
+		$this->executeHandler(
+			$this->newHandlerWithLookup( $lookup ),
+			$this->getRequestData( [ 'limit' => GetWorklistPagesHandler::MAX_LIMIT + 1 ] )
+		);
+	}
+
 	public function testRun__paginationParametersArePassedThrough(): void {
-		$limit = 1234;
+		$limit = GetWorklistPagesHandler::MAX_LIMIT;
 		$offset = 'Foo|Bar';
 		$backwards = true;
 		$titleFilter = 'Some filter';

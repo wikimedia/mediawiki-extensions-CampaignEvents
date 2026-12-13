@@ -35,11 +35,12 @@ use Wikimedia\Timestamp\TimestampFormat as TS;
  *
  * Gated on CampaignEventsEnableWorklistCardView, like the card view it feeds.
  *
- * The whole list is returned in one response rather than page by page: the card view searches and
- * paginates it client-side, which has to happen without a page load, so the client needs every
- * article up front.
+ * The list is paginated: the card view asks for one screen of articles at a time.
  */
 class GetWorklistPagesHandler extends SimpleHandler {
+	/** Most articles returned in one response. */
+	public const MAX_LIMIT = 500;
+
 	public function __construct(
 		private readonly Config $config,
 		private readonly PageStoreFactory $pageStoreFactory,
@@ -267,6 +268,7 @@ class GetWorklistPagesHandler extends SimpleHandler {
 				ParamValidator::PARAM_REQUIRED => false,
 				ParamValidator::PARAM_DEFAULT => 50,
 				IntegerDef::PARAM_MIN => 1,
+				IntegerDef::PARAM_MAX => self::MAX_LIMIT,
 				static::PARAM_DESCRIPTION => new MessageValue( 'campaignevents-rest-get-worklist-param-desc-limit' ),
 			],
 			'offset' => [
