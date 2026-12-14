@@ -620,5 +620,11 @@
 	"campaignevents-event-details-contributions-editors-table-caption": "Urejevalci",
 	"campaignevents-calendar-meeting-url-label": "URL srečanja",
 	"campaignevents-calendar-chat-url-label": "Povezava za povabilo v klepetalno skupino",
-	"campaignevents-beforeyougo-edit-later-name": "Uredi pozneje"
+	"campaignevents-beforeyougo-title": "Niste pripravljeni urediti?",
+	"campaignevents-beforeyougo-text": "Dodajte ta članek v zbirko »[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]«, da se boste lahko preprosto vrnili in prispevali.",
+	"campaignevents-beforeyougo-save": "Dodaj članek",
+	"campaignevents-beforeyougo-dismiss": "Ne zdaj",
+	"campaignevents-beforeyougo-edit-later-name": "Uredi pozneje",
+	"campaignevents-beforeyougo-saved": "$1 je bil dodan v [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "Članka ni bilo mogoče dodati"
 }

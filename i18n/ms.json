@@ -722,5 +722,11 @@
 	"campaignevents-calendar-chat-url-label": "Pautan jemputan kumpulan sembang",
 	"namespaceinfo-description-ns1728": "Ruang nama untuk laman acara, yang menerangkan acara kempen dan boleh mengaktifkan [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|pendaftaran acara]]",
 	"namespaceinfo-description-ns1729": "Laman perbincangan untuk laman acara",
-	"campaignevents-beforeyougo-edit-later-name": "Sunting nanti"
+	"campaignevents-beforeyougo-title": "Belum bersedia untuk menyunting?",
+	"campaignevents-beforeyougo-text": "Tambahkan rencana ini ke koleksi \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" supaya anda boleh kembali dan menyumbang dengan mudah.",
+	"campaignevents-beforeyougo-save": "Tambah rencana",
+	"campaignevents-beforeyougo-dismiss": "Nantilah",
+	"campaignevents-beforeyougo-edit-later-name": "Sunting nanti",
+	"campaignevents-beforeyougo-saved": "$1 telah ditambah ke [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "Tidak dapat menambah rencana"
 }

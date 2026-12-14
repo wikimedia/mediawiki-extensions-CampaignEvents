@@ -722,5 +722,11 @@
 	"campaignevents-calendar-chat-url-label": "Einladungslink für die Chat-Gruppe",
 	"namespaceinfo-description-ns1728": "Namensraum für Veranstaltungsseiten, die Kampagnenereignisse beschreiben und für die die [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|Veranstaltungsregistrierung]] aktiviert sein kann.",
 	"namespaceinfo-description-ns1729": "Diskussionsseiten für Veranstaltungsseiten",
-	"campaignevents-beforeyougo-edit-later-name": "Später bearbeiten"
+	"campaignevents-beforeyougo-title": "Noch nicht bereit zum Bearbeiten?",
+	"campaignevents-beforeyougo-text": "Füge diesen Artikel einer Sammlung „[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]“ hinzu, damit du einfach darauf zurückgreifen und dazu beitragen kannst.",
+	"campaignevents-beforeyougo-save": "Artikel hinzufügen",
+	"campaignevents-beforeyougo-dismiss": "Nicht jetzt",
+	"campaignevents-beforeyougo-edit-later-name": "Später bearbeiten",
+	"campaignevents-beforeyougo-saved": "$1 wurde zu [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]] hinzugefügt.",
+	"campaignevents-beforeyougo-failed": "Artikel konnte nicht hinzugefügt werden"
 }

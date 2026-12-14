@@ -742,5 +742,11 @@
 	"campaignevents-calendar-chat-url-label": "聊天群邀请链接",
 	"namespaceinfo-description-ns1728": "用于描述活动页面的命名空间，可以启用[[mw:Special:MyLanguage/Help:Extension:CampaignEvents|活动报名]]",
 	"namespaceinfo-description-ns1729": "活动页面的讨论页",
-	"campaignevents-beforeyougo-edit-later-name": "稍后编辑"
+	"campaignevents-beforeyougo-title": "还没准备好编辑？",
+	"campaignevents-beforeyougo-text": "将此条目添加到“[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]”合集中，以便您可以轻松返回并贡献。",
+	"campaignevents-beforeyougo-save": "添加条目",
+	"campaignevents-beforeyougo-dismiss": "现在不要",
+	"campaignevents-beforeyougo-edit-later-name": "稍后编辑",
+	"campaignevents-beforeyougo-saved": "$1已添加到[[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "无法添加条目"
 }

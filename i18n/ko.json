@@ -160,6 +160,7 @@
 	"campaignevents-register-error-event-not-found": "이 ID에 해당하는 이벤트가 없습니다.",
 	"campaignevents-register-success": "당신은 지금 이 이벤트에 등록되었습니다.",
 	"campaignevents-register-success-edit": "등록 정보가 업데이트되었습니다.",
+	"campaignevents-register-back-to-event-page": "이벤트 페이지로 돌아가기",
 	"campaignevents-register-confirmation-top": "등록 확인",
 	"campaignevents-register-edit-legend": "등록 편집",
 	"campaignevents-register-confirmation-btn": "등록",
@@ -235,6 +236,7 @@
 	"campaignevents-eventpage-header-participation-options-online": "온라인 이벤트",
 	"campaignevents-eventpage-header-participation-options-online-and-in-person": "온라인 및 대면 이벤트",
 	"campaignevents-eventpage-header-timezone": "<strong>시간대:</strong> $1",
+	"campaignevents-eventpage-header-calendars": "달력에 추가",
 	"campaignevents-eventpage-header-dates-label": "시작 및 종료 시간",
 	"campaignevents-eventpage-header-participants": "{{PLURAL:$1|참가자}} $1명",
 	"campaignevents-eventpage-header-participants-label": "참가자 수",
@@ -331,6 +333,10 @@
 	"campaignevents-event-details-worklist-view-page": "작업 목록 위키 문서로 이동",
 	"campaignevents-event-details-worklist-add-button-label": "작업 목록에 추가",
 	"campaignevents-event-details-worklist-add-dialog-title": "작업 목록에 추가",
+	"campaignevents-event-details-worklist-add-dialog-wiki-label": "위키",
+	"campaignevents-event-details-worklist-add-dialog-search-label": "$1 검색",
+	"campaignevents-event-details-worklist-add-dialog-search-input-placeholder": "$1 검색",
+	"campaignevents-event-details-worklist-add-dialog-or": "또는",
 	"campaignevents-worklist-table-header": "작업 목록",
 	"campaignevents-worklist-table-article-column-header": "문서",
 	"campaignevents-worklist-table-wiki-column-header": "위키",
@@ -654,5 +660,7 @@
 	"campaignevents-goal-progress-metric-total_bytes_added": "$1 {{PLURAL:$1|바이트}} 추가됨",
 	"campaignevents-goal-progress-metric-total_bytes_removed": "$1 {{PLURAL:$1|바이트}} 제거됨",
 	"campaignevents-goal-progress-metric-total_links_added": "$1개 {{PLURAL:$1|링크}} 추가됨",
-	"campaignevents-goal-progress-metric-total_links_removed": "$1개 {{PLURAL:$1|링크}} 제거됨"
+	"campaignevents-goal-progress-metric-total_links_removed": "$1개 {{PLURAL:$1|링크}} 제거됨",
+	"campaignevents-beforeyougo-title": "아직 편집할 준비가 안 되셨나요?",
+	"campaignevents-beforeyougo-text": "다시 방문하여 쉽게 기여할 수 있도록 이 문서를 \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" 컬렉션에 추가하세요."
 }

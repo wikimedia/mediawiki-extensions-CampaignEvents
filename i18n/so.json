@@ -721,5 +721,11 @@
 	"campaignevents-calendar-chat-url-label": "Xiriiriyaha martiqaadka kooxda sheekaysiga",
 	"namespaceinfo-description-ns1728": "Meel magaca bogagga dhacdooyinka, kuwaas oo sharxaya dhacdooyinka ololaha, laguna hawlgelin karo [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|diiwaangelinta dhacdada]]",
 	"namespaceinfo-description-ns1729": "Bogagga wada hadalka ee bogagga dhacdooyinka",
-	"campaignevents-beforeyougo-edit-later-name": "Wax ka beddel goor dambe"
+	"campaignevents-beforeyougo-title": "Diyaar uma tihid inaad wax tafatirto?",
+	"campaignevents-beforeyougo-text": "Ku dar maqaalkan ururinta \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" si aad si fudud ugu soo noqon karto ugana qayb qaadan karto.",
+	"campaignevents-beforeyougo-save": "Ku dar maqaallo",
+	"campaignevents-beforeyougo-dismiss": "Hadda maya",
+	"campaignevents-beforeyougo-edit-later-name": "Wax ka beddel goor dambe",
+	"campaignevents-beforeyougo-saved": "$1 ayaa lagu daray [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "Laguma dari karin maqaalka"
 }

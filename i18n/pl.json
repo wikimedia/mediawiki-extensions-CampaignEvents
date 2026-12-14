@@ -608,5 +608,8 @@
 	"campaignevents-event-details-contributions-delete-subtitle": "Czy na pewno chcesz usunąć tę edycję z wydarzenia?",
 	"campaignevents-event-details-contributions-delete-note": "Nie zostanie ona usunięta, ale nie będzie już powiązana z tym wydrazeniem.",
 	"campaignevents-event-details-contributions-delete-cancel": "Anuluj",
-	"campaignevents-event-details-contributions-delete-confirm": "Usuń"
+	"campaignevents-event-details-contributions-delete-confirm": "Usuń",
+	"campaignevents-beforeyougo-title": "Nie chcesz jeszcze edytować?",
+	"campaignevents-beforeyougo-save": "Dodaj artykuł",
+	"campaignevents-beforeyougo-dismiss": "Nie teraz"
 }

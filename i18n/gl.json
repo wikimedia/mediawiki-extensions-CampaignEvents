@@ -375,6 +375,7 @@
 	"campaignevents-event-details-search-participants-placeholder": "Procura de participantes",
 	"campaignevents-event-details-organizers-view-more": "Ver máis",
 	"campaignevents-event-details-organizers-noscript": "Debes activar o JavaScript para ver a lista completa de organizadores.",
+	"campaignevents-calendars-warning": "Se engades este evento ao teu calendario compartirás detalles con servizos de terceiros. Consulta as condicións de privacidade do teu calendario para obter máis información.",
 	"campaignevents-tracking-tool-p&e-dashboard-name": "Taboleiro de programas e eventos",
 	"campaignevents-tracking-tool-http-error": "Produciuse un erro descoñecido ao intentar procesar as ferramentas de seguimento.",
 	"campaignevents-tracking-tool-wikiedu-config-error": "Non se pode conectar co $1 debido a un problema na configuración do sitio.",
@@ -412,6 +413,7 @@
 	"campaignevents-notification-registration-event-page-link": "Ver a páxina do evento",
 	"campaignevents-notification-registration-chat-link": "Únete á charla de grupo",
 	"campaignevents-notification-registration-collaboration-list-link": "Visita a <strong>[[Special:AllEvents|lista de colaboración]]</strong> para atopar máis eventos e comunidades nos wikis.",
+	"campaignevents-calendar-integration-ics": "Descargar a invitación de calendario (.ics)",
 	"campaignevents-calendar-integration-google": "Calendario de Google",
 	"campaignevents-event-details-email-recipients-label": "Destinatarios",
 	"campaignevents-event-details-email-recipients-link-text": "Engadir destinatarios",
@@ -727,5 +729,11 @@
 	"campaignevents-calendar-chat-url-label": "Ligazón de invitación ao grupo de charla",
 	"namespaceinfo-description-ns1728": "Espazo de nomes para páxinas de eventos, que describen eventos de campaña e poden ter activada a [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|inscrición a eventos]]",
 	"namespaceinfo-description-ns1729": "Páxinas de conversa das páxinas de eventos",
-	"campaignevents-beforeyougo-edit-later-name": "Editar máis tarde"
+	"campaignevents-beforeyougo-title": "Aínda non queres editar?",
+	"campaignevents-beforeyougo-text": "Engade este artigo á colección «[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]» para volver e contribuír facilmente.",
+	"campaignevents-beforeyougo-save": "Engadir o artigo",
+	"campaignevents-beforeyougo-dismiss": "Agora non",
+	"campaignevents-beforeyougo-edit-later-name": "Editar máis tarde",
+	"campaignevents-beforeyougo-saved": "«$1» engadiuse a «[[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]»",
+	"campaignevents-beforeyougo-failed": "Non se puido engadir o artigo"
 }

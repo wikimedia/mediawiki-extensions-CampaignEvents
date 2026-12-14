@@ -731,5 +731,11 @@
 	"campaignevents-calendar-chat-url-label": "Invitatiounslink fir d'Chatgrupp",
 	"namespaceinfo-description-ns1728": "Nummraum fir Evenementssäiten, déi Campagnenevenementer beschreiwen a fir déi d'[[mw:Special:MyLanguage/Help:Extension:CampaignEvents|Evenementsregistréierung]] aktivéiert ka sinn",
 	"namespaceinfo-description-ns1729": "Diskussiounssäite fir Evenementssäiten",
-	"campaignevents-beforeyougo-edit-later-name": "Méi spéit änneren"
+	"campaignevents-beforeyougo-title": "Net prett, fir eng Ännerung ze maachen?",
+	"campaignevents-beforeyougo-text": "Setzt den Artikel an eng Sammlung „[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]“  derbäi, fir datt Dir einfach herno Är Kontributioun maache kënnt.",
+	"campaignevents-beforeyougo-save": "Artikel derbäisetzen",
+	"campaignevents-beforeyougo-dismiss": "Net elo",
+	"campaignevents-beforeyougo-edit-later-name": "Méi spéit änneren",
+	"campaignevents-beforeyougo-saved": "$1 gouf bei [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]] derbäigesat.",
+	"campaignevents-beforeyougo-failed": "Den Artikel konnt net derbäi gesat ginn"
 }
