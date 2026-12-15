@@ -127,6 +127,11 @@ $namespaceNames['sk'] = [
 	NS_EVENT_TALK => 'Diskusia_k_podujatiu',
 ];
 
+$namespaceNames['sl'] = [
+	NS_EVENT => 'Dogodek',
+	NS_EVENT_TALK => 'Pogovor_o_dogodku',
+];
+
 $namespaceNames['sr'] = [
 	NS_EVENT => 'Догађај',
 	NS_EVENT_TALK => 'Разговор_о_догађају',
