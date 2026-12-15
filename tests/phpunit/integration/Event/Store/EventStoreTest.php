@@ -301,11 +301,8 @@ class EventStoreTest extends MediaWikiIntegrationTestCase {
 		$event = CampaignEventsServices::getEventLookup()->getEventByPage( $page );
 
 		// Temporarily disable the database layer to verify that the next call from the same page is served from cache.
-		// Note that some database methods will still be called, e.g. for cache options, so we can't just use a fully
-		// no-op mock. Also, note that we can't call setService or that will also reset the cache.
-		$mockDB = $this->createMock( IDatabase::class );
-		$mockDB->expects( $this->never() )->method( 'newSelectQueryBuilder' );
-		$mockDB->method( 'getSessionLagStatus' )->willReturn( [ 'lag' => 0, 'since' => 0 ] );
+		// NOTE: We can't use setService because that would also reset the cache.
+		$mockDB = $this->createNoOpMock( IDatabase::class );
 		$mockLBFactory = $this->createMock( LBFactory::class );
 		$mockLBFactory->method( 'getReplicaDatabase' )->willReturn( $mockDB );
 		$dbHelperWrapper = TestingAccessWrapper::newFromObject( CampaignEventsServices::getDatabaseHelper() );
