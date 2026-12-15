@@ -1,9 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"Ashay vb"
+			"Ashay vb",
+			"Srf123"
 		]
 	},
+	"campaignevents-eventslist-delete-dialog-cancel": "ರದ್ದುಮಾಡಿ",
+	"campaignevents-event-details-remove-participant-cancel-btn": "ರದ್ದುಮಾಡಿ",
 	"campaignevents-details-stats-few-answers-option": "$1 ಕ್ಕಿಂತ ಕಡಿಮೆ",
 	"campaignevents-details-stats-range-number": "$1 ಮತ್ತು $2 ನಡುವೆ",
 	"campaignevents-details-stats-range-percentage": "$1 ಮತ್ತು $2 ನಡುವೆ"
