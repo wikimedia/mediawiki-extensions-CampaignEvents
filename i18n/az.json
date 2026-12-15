@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Gadir",
+			"Hüseynzadə",
 			"Nemoralis"
 		]
 	},
@@ -724,5 +725,6 @@
 	"namespaceinfo-description-ns1729": "Tədbir səhifələri üçün müzakirə səhifələri",
 	"campaignevents-beforeyougo-title": "Redaktə etməyə hazır deyilsiniz?",
 	"campaignevents-beforeyougo-text": "Asanlıqla geri qayıdıb töhfə verə bilmək üçün bu məqaləni \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" kolleksiyasına əlavə edin.",
+	"campaignevents-beforeyougo-save": "Məqalə əlavə et",
 	"campaignevents-beforeyougo-edit-later-name": "Daha sonra redaktə et"
 }
