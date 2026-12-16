@@ -745,5 +745,9 @@
 	"campaignevents-calendar-chat-url-label": "رابط دعوة لمجموعة الدردشة",
 	"namespaceinfo-description-ns1728": "مساحة أسماء لصفحات الأحداث، التي تصف أحداث الحملة ويمكن تفعيل خاصية تسجيل الأحداث فيها [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|event registration]]",
 	"namespaceinfo-description-ns1729": "صفحات نقاش صفحات الأحداث",
-	"campaignevents-beforeyougo-edit-later-name": "سيتم التعديل لاحقاً"
+	"campaignevents-beforeyougo-title": "غير مستعد للتحرير؟",
+	"campaignevents-beforeyougo-save": "أضف مقالاً",
+	"campaignevents-beforeyougo-dismiss": "ليس الآن",
+	"campaignevents-beforeyougo-edit-later-name": "سيتم التعديل لاحقاً",
+	"campaignevents-beforeyougo-failed": "تعذر إضافة المقال"
 }

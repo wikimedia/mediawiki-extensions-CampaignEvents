@@ -720,5 +720,11 @@
 	"campaignevents-worklist-content-invalid-title": "Virheellinen otsikko löytyi wikille $1: $2",
 	"campaignevents-calendar-meeting-url-label": "Kokouksen verkko-osoite",
 	"campaignevents-calendar-chat-url-label": "Keskusteluryhmän kutsulinkki",
-	"namespaceinfo-description-ns1729": "Keskustelusivut tapahtumasivuille"
+	"namespaceinfo-description-ns1729": "Keskustelusivut tapahtumasivuille",
+	"campaignevents-beforeyougo-title": "Etkö ole valmis muokkaamaan?",
+	"campaignevents-beforeyougo-save": "Lisää artikkeli",
+	"campaignevents-beforeyougo-dismiss": "Ei nyt",
+	"campaignevents-beforeyougo-edit-later-name": "Muokkaa myöhemmin",
+	"campaignevents-beforeyougo-saved": "Artikkeli $1 lisätty tapahtuman [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]] kokoelmaan",
+	"campaignevents-beforeyougo-failed": "Artikkelin lisääminen epäonnistui"
 }

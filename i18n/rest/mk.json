@@ -4,6 +4,7 @@
 			"Bjankuloski06"
 		]
 	},
+	"campaignevents-rest-calendar-name": "Настани на $1",
 	"campaignevents-rest-event-not-found": "Нема настан со таа назнака.",
 	"campaignevents-rest-enable-registration-permission-denied": "Не ви е дозволено да ја овозможите пријавување за настан.",
 	"campaignevents-rest-edit-page-nonlocal": "Ова пријавување за настан е овозможено на следново вики и треба да се уредува тука: $1.",
@@ -22,5 +23,11 @@
 	"campaignevents-rest-delete-event-nonlocal-error-message": "Избришете ја пријавата за вашиот настан на $1, викито на кое е создаден настанот.",
 	"campaignevents-rest-email-participants-nonlocal-error-message": "Пишете им на учесниците на $1, викито на кое е создаден настанот.",
 	"campaignevents-rest-contribution-not-found": "Нема придонес со таква назнака.",
-	"campaignevents-rest-delete-contribution-permission-denied": "Не ви е дозволено да го избришете овој придонес."
+	"campaignevents-rest-delete-contribution-permission-denied": "Не ви е дозволено да го избришете овој придонес.",
+	"campaignevents-rest-param-desc-id": "Бројчената назнака на пријавата за настанот.",
+	"campaignevents-rest-param-desc-contribution-id": "Бројчената назнака на записот на придонеси во настанот што треба да се избрише.",
+	"campaignevents-rest-param-desc-userid": "Глобалната централна назнака на корисникот.",
+	"campaignevents-rest-param-desc-event-page": "Наслов на страницата за овој настан на месното вики.",
+	"campaignevents-rest-param-desc-timezone": "Назнака на часовниот појас за времиња на настани, во било кој формат прифатен од DateTimeZone на PHP.",
+	"campaignevents-rest-param-desc-start-time": "Време на започнувањ на настанот во форматот на МедијаВики (ГГГГММДДЧЧммсс), според часовниот појас укажан во параметарот."
 }

@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"Saraiki",
+			"Tauqeerkhansurani",
 			"Umar Shahid"
 		]
 	},
@@ -30,6 +31,7 @@
 	"campaignevents-edit-field-end": "مُکݨ ویلا",
 	"campaignevents-edit-field-organizers": "منتظم",
 	"campaignevents-edit-field-organizers-placeholder": "ورتݨ ناں شامل کرو",
+	"campaignevents-edit-field-organizers-user-not-allowed": "ایں {{GENDER:$1|ورتکار}} کوں تقریباں منظم کرݨ دی اجازت کائنی۔",
 	"campaignevents-edit-field-type-online": "آن لائن تقریب",
 	"campaignevents-edit-field-type-in-person": "ذاتی حاضری آلی تقریب",
 	"campaignevents-edit-field-type-online-and-in-person": "آن لائن تے ذاتی حاضری تقریب",
@@ -121,6 +123,9 @@
 	"campaignevents-event-details-worklist-add-dialog-search-label": "$1 ڳولو",
 	"campaignevents-event-details-worklist-add-dialog-search-input-placeholder": "$1 ڳولو",
 	"campaignevents-event-details-worklist-add-dialog-submit": "شامل کرو",
+	"campaignevents-event-details-worklist-history-button-label": "تاریخ ݙیکھو",
+	"campaignevents-event-details-worklist-search-placeholder": "ورقے ڳولو",
+	"campaignevents-event-details-worklist-search-no-results": "ایں کم تندیر وچ کوئی ورقہ تہاݙی ڳول نال کائنی ملدا۔",
 	"campaignevents-event-details-worklist-first-page": "پہلا",
 	"campaignevents-event-details-worklist-previous-page": "پچھلا",
 	"campaignevents-event-details-worklist-next-page": "اڳلا",
@@ -128,6 +133,7 @@
 	"campaignevents-worklist-table-article-column-header": "ورقہ",
 	"campaignevents-worklist-table-wiki-column-header": "وکی",
 	"campaignevents-worklist-table-remove-button-label": "ہٹاؤ",
+	"campaignevents-event-details-search-participants-placeholder": "شرکت دار ڳولو",
 	"campaignevents-event-details-organizers-view-more": "ٻئے ݙیکھو",
 	"campaignevents-userlink-deleted-user": "مٹایا ہویا ورتݨ آلا",
 	"campaignevents-registration-confirmation-toggle-private": "نجی رجسٹریشن",
@@ -170,13 +176,17 @@
 	"campaignevents-register-question-profession-option-software-engineer": "سافٹ ویئر انجینیئر",
 	"campaignevents-register-question-profession-option-student": "شاگرد",
 	"campaignevents-register-question-profession-option-other": "پیشہ تندیر وچ کائنی",
+	"campaignevents-register-question-affiliate": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟ (اختیاری)",
 	"campaignevents-register-question-affiliate-placeholder": "ہک اختیار چݨو",
 	"campaignevents-register-question-affiliate-option-none": "کو",
 	"campaignevents-register-question-affiliate-option-affiliate": "جیا",
 	"campaignevents-register-question-affiliate-details-placeholder": "سوہݨا، بیان کرو",
+	"campaignevents-register-question-affiliate-stats-label": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
+	"campaignevents-register-question-affiliate-organizer-label": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
 	"campaignevents-eventpage-register-dialog-questions-title": "تہاݙیاں معلومات",
 	"campaignevents-eventpage-register-dialog-questions-subtitle": "سارے سوال اختیاری ہن",
 	"campaignevents-register-question-organizing-partner-details-placeholder": "سوہݨا، بیان کرو",
+	"campaignevents-individual-stats-label-message-affiliate": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
 	"campaignevents-edit-field-clickwrap-form-continue": "جاری رکھو",
 	"campaignevents-generateinvitationlist-submit-button-text": "جنریٹ",
 	"campaignevents-invitations-pager-status-processing": "عمل تھیندا پئے۔۔۔",
@@ -186,6 +196,7 @@
 	"campaignevents-eventdiscovery-dialog-skip-button": "ویندا کرو",
 	"campaignevents-allevents-label-filter-wikis": "وکیاں",
 	"campaignevents-eventslist-wiki-label": "وکیاں",
+	"campaignevents-eventtype-media-upload-event": "میڈیا اپ لوڈ واقعہ",
 	"campaignevents-eventtype-workshop": "ورکشاپ",
 	"campaignevents-eventtype-conference": "کانفرنس",
 	"campaignevents-eventtype-other": "ٻیا",
@@ -193,6 +204,7 @@
 	"campaignevents-eventtypegroup-community": "برادری",
 	"campaignevents-edit-field-eventtypes-other-section-header": "ٻیا",
 	"campaignevents-event-details-event-types-header": "ایونٹ قسماں",
+	"campaignevents-event-contribution-user-not-global": "ورتکار عالمی ورتکار کائنی",
 	"campaignevents-postedit-dialog-action-yes": "جیا",
 	"campaignevents-event-details-contributions-editors-username": "ورتݨ ناں",
 	"campaignevents-event-details-contributions-editors-bytes": "بائٹس",
@@ -200,5 +212,6 @@
 	"campaignevents-event-details-contributions-editors-button-label": "ایڈیٹر",
 	"campaignevents-event-details-contributions-editors-table-caption": "ایڈیٹر",
 	"campaignevents-goal-progress-metric-total_articles_created": "$1 {{PLURAL:$1|مضمون}} تخلیق تھئے",
-	"campaignevents-goal-progress-metric-total_links_added": "$1 {{PLURAL:$1|لنک|لنکاں}} شامل تھئے"
+	"campaignevents-goal-progress-metric-total_links_added": "$1 {{PLURAL:$1|لنک|لنکاں}} شامل تھئے",
+	"campaignevents-beforeyougo-dismiss": "ہُݨ نہ"
 }
