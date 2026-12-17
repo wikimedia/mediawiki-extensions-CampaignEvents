@@ -1,5 +1,5 @@
 'use strict';
-/* global global, jest */
+/* global jest, mw */
 
 const { config } = require( '@vue/test-utils' );
 
