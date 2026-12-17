@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Saraiki",
-			"Umar Shahid"
+			"Umar Shahid",
+			"Tauqeerkhansurani"
 		]
 	},
 	"nstab-event": "ایونٹ",
@@ -31,6 +32,7 @@
 	"campaignevents-edit-field-end": "مُکݨ ویلا",
 	"campaignevents-edit-field-organizers": "منتظم",
 	"campaignevents-edit-field-organizers-placeholder": "ورتݨ ناں شامل کرو",
+	"campaignevents-edit-field-organizers-user-not-allowed": "ایں {{GENDER:$1|ورتکار}} کوں تقریباں منظم کرݨ دی اجازت کائنی۔",
 	"campaignevents-edit-field-type-online": "آن لائن تقریب",
 	"campaignevents-edit-field-type-in-person": "ذاتی حاضری آلی تقریب",
 	"campaignevents-edit-field-type-online-and-in-person": "آن لائن تے ذاتی حاضری تقریب",
@@ -126,6 +128,7 @@
 	"campaignevents-event-details-tab-participants": "شرکاء",
 	"campaignevents-event-details-tab-email": "سنیہا",
 	"campaignevents-event-details-tab-event-details": "ایونٹ تفصیلاں",
+	"campaignevents-event-details-search-participants-placeholder": "شرکت دار ڳولو",
 	"campaignevents-event-details-organizers-view-more": "ٻئے ݙیکھو",
 	"campaignevents-userlink-deleted-user": "مٹایا ہویا ورتݨ آلا",
 	"campaignevents-registration-confirmation-toggle-private": "نجی رجسٹریشن",
@@ -168,13 +171,17 @@
 	"campaignevents-register-question-profession-option-software-engineer": "سافٹ ویئر انجینیئر",
 	"campaignevents-register-question-profession-option-student": "شاگرد",
 	"campaignevents-register-question-profession-option-other": "پیشہ تندیر وچ کائنی",
+	"campaignevents-register-question-affiliate": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟ (اختیاری)",
 	"campaignevents-register-question-affiliate-placeholder": "ہک اختیار چݨو",
 	"campaignevents-register-question-affiliate-option-none": "کو",
 	"campaignevents-register-question-affiliate-option-affiliate": "جیا",
 	"campaignevents-register-question-affiliate-details-placeholder": "سوہݨا، بیان کرو",
+	"campaignevents-register-question-affiliate-stats-label": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
+	"campaignevents-register-question-affiliate-organizer-label": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
 	"campaignevents-eventpage-register-dialog-questions-title": "تہاݙیاں معلومات",
 	"campaignevents-eventpage-register-dialog-questions-subtitle": "سارے سوال اختیاری ہن",
 	"campaignevents-register-question-organizing-partner-details-placeholder": "سوہݨا، بیان کرو",
+	"campaignevents-individual-stats-label-message-affiliate": "کیا تساں کہیں وکی میڈیا ملحقہ (چیپٹر، ورتکار گروہ، موضوعاتی تنظیماں) نال تعلق رکھدے او؟",
 	"campaignevents-edit-field-clickwrap-form-continue": "جاری رکھو",
 	"campaignevents-generateinvitationlist-submit-button-text": "جنریٹ",
 	"campaignevents-invitations-pager-status-processing": "عمل تھیندا پئے۔۔۔",
@@ -182,6 +189,7 @@
 	"campaignevents-allevents-label-filter-wikis": "وکیاں",
 	"campaignevents-eventpage-dialog-wikis-label": "وکیاں",
 	"campaignevents-eventslist-wiki-label": "وکیاں",
+	"campaignevents-eventtype-media-upload-event": "میڈیا اپ لوڈ واقعہ",
 	"campaignevents-eventtype-workshop": "ورکشاپ",
 	"campaignevents-eventtype-conference": "کانفرنس",
 	"campaignevents-eventtype-other": "ٻیا",
@@ -190,5 +198,6 @@
 	"campaignevents-edit-field-eventtypes-other-section-header": "ٻیا",
 	"campaignevents-event-details-event-types-header": "ایونٹ قسماں",
 	"campaignevents-eventpage-dialog-event-types-label": "ایونٹ قسماں",
+	"campaignevents-event-contribution-user-not-global": "ورتکار عالمی ورتکار کائنی",
 	"campaignevents-postedit-dialog-action-yes": "جیا"
 }
