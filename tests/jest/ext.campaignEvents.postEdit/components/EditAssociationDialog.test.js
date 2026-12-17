@@ -77,7 +77,7 @@ describe( 'EditAssociationDialog', () => {
 		} );
 		it( 'does not contain the event selector', () => {
 			const wrapper = mountDialog();
-			expect( () => wrapper.getComponent( { name: 'CdxSelect' } ) ).toThrowError();
+			expect( () => wrapper.getComponent( { name: 'CdxSelect' } ) ).toThrow();
 		} );
 		it( 'sets the event as selected by default', () => {
 			const wrapper = mountDialog(),

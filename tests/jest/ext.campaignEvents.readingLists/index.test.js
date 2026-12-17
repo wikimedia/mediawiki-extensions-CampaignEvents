@@ -1,6 +1,6 @@
 'use strict';
 
-/* eslint-env browser */
+/* global document, Element, MutationObserver */
 
 const vue = require( 'vue' );
 const { CdxCard } = require( '@wikimedia/codex' );

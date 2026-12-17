@@ -5,9 +5,11 @@
 		"wikimedia/vue/common",
 		"wikimedia/jquery",
 		"wikimedia/mediawiki",
-		"wikimedia/language/es2022"
+		"wikimedia/language/es2022",
+		"wikimedia/jest"
 	],
-	"env": {
-		"jest": true
+	"rules": {
+		"jest/expect-expect": "off",
+		"jest/no-standalone-expect": "off"
 	}
 }

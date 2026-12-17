@@ -1,7 +1,5 @@
 'use strict';
 
-/* global global */
-
 const { mount } = require( '@vue/test-utils' );
 const { CdxCard } = require( '@wikimedia/codex' );
 const { nextTick } = require( 'vue' );

@@ -1,6 +1,6 @@
 'use strict';
 
-/* global global, setTimeout */
+/* global setTimeout */
 
 const INDEX = '../../../resources/ext.campaignEvents.postEdit/index.js';
 const EVENTS_URL = '/campaignevents/v0/participant/self/events_for_edit?title=Foo';

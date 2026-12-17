@@ -1,6 +1,6 @@
 'use strict';
 
-/* global global, document, location, window, HashChangeEvent */
+/* global document, location, window, HashChangeEvent */
 
 const INDEX = '../../../resources/ext.campaignEvents.beforeYouGo/index.js';
 const RESULT_HOOK = 'campaignEvents.beforeYouGo.eligibleExit';

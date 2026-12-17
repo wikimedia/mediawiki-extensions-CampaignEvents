@@ -1,6 +1,6 @@
 'use strict';
 
-/* global global, setTimeout */
+/* global setTimeout */
 
 const { mount } = require( '@vue/test-utils' );
 const ContributionsActionsApp = require( '../../../../../resources/ext.campaignEvents.specialPages/eventdetails/components/ContributionsActionsApp.vue' );

@@ -1,6 +1,6 @@
 'use strict';
 
-/* global global, window, URL */
+/* global window, URL */
 
 const tabURLManager = require( '../../../../resources/ext.campaignEvents.specialPages/eventdetails/TabURLManager.js' );
 
