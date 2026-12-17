@@ -103,7 +103,10 @@ describe( 'ext.campaignEvents.readingLists', () => {
 			wgArticlePath: '/wiki/$1'
 		} )[ key ] );
 		mw.Title = {
-			newFromText: ( text ) => ( { getPrefixedText: () => text.replace( /_/g, ' ' ) } )
+			newFromText: ( text ) => ( {
+				getPrefixedText: () => text.replace( /_/g, ' ' ),
+				getNamespaceId: () => 0
+			} )
 		};
 		mockQualityFor.mockImplementation(
 			( article ) => ( { band: BANDS[ article.title ] || null } )
