@@ -69,6 +69,11 @@ function localTitleFromUrl( href ) {
 		}
 	}
 	const title = mw.Title.newFromText( text );
+	if ( !title || title.getNamespaceId() < 0 ) {
+		// Do not return a title for special pages, as they cannot be saved. This also lets us
+		// avoid adding signals to the cards that represent individual collections (T449357).
+		return null;
+	}
 	return title ? title.getPrefixedText() : null;
 }
 
