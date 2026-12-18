@@ -723,5 +723,11 @@
 	"campaignevents-calendar-chat-url-label": "Invitationslink til chatgruppe",
 	"namespaceinfo-description-ns1728": "Navnerum til begivenhedssider, som beskriver kampagnebegivenheder og kan have [[mw:Special:MyLanguage/Help:Extension:CampaignEvents|begivenhedsregistrering]] aktiveret",
 	"namespaceinfo-description-ns1729": "Diskussionssider for begivenhedssider",
-	"campaignevents-beforeyougo-edit-later-name": "Rediger senere"
+	"campaignevents-beforeyougo-title": "Ikke klar til at redigere?",
+	"campaignevents-beforeyougo-text": "Føj denne artikel til en \"[[$1|{{int:campaignevents-beforeyougo-edit-later-name}}]]\" samling, så du nemt kan vende tilbage og bidrage.",
+	"campaignevents-beforeyougo-save": "Tilføj artikel",
+	"campaignevents-beforeyougo-dismiss": "Ikke nu",
+	"campaignevents-beforeyougo-edit-later-name": "Rediger senere",
+	"campaignevents-beforeyougo-saved": "$1 er blevet tilføjet til [[$2|{{int:campaignevents-beforeyougo-edit-later-name}}]]",
+	"campaignevents-beforeyougo-failed": "Kunne ikke tilføje artikel"
 }
