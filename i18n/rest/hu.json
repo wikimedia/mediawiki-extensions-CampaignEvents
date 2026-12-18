@@ -1,8 +1,27 @@
 {
 	"@metadata": {
 		"authors": [
-			"Hanna Tardos"
+			"Hanna Tardos",
+			"Dj"
 		]
 	},
-	"campaignevents-rest-user-not-found": "Nem találtunk központi felhasználót ezzel az azonosítóval."
+	"campaignevents-rest-event-not-found": "Nem létezik esemény ezzel az azonosítóval.",
+	"campaignevents-rest-enable-registration-permission-denied": "Nincs jogosultságod az eseményregisztráció engedélyezéséhez.",
+	"campaignevents-rest-edit-page-nonlocal": "Az eseményregisztrációt a következő wikin engedélyezték, ezért ott kell szerkeszteni: $1.",
+	"campaignevents-rest-delete-already-deleted": "Ezt az eseményregisztrációt már törölték.",
+	"campaignevents-rest-user-not-found": "Nem találtunk központi felhasználót ezzel az azonosítóval.",
+	"campaignevents-rest-get-registration-deleted": "Ezt az eseményregisztrációt törölték.",
+	"campaignevents-rest-remove-participants-invalid-users-ids": "A „user_ids” paraméternek felhasználóazonosítókat tartalmazó tömbnek vagy null értéknek kell lennie (az összes felhasználó eltávolításához).",
+	"campaignevents-rest-remove-participants-nonlocal-error-message": "A résztvevőket a(z) $1 wikin távolítsd el, ahol az eseményt létrehozták.",
+	"campaignevents-rest-list-participants-empty-filter": "A felhasználónév-szűrőnek, ha meg van adva, nem üres karakterláncnak kell lennie.",
+	"campaignevents-rest-list-participants-cannot-see-private": "Nincs jogosultságod megtekinteni az eseményre nem nyilvánosan regisztrált résztvevőket.",
+	"campaignevents-rest-set-organizers-empty-list": "Az <var>organizer_usernames</var> paraméternek felhasználóneveket tartalmazó, nem üres tömbnek kell lennie.",
+	"campaignevents-rest-set-organizers-nonlocal-error-message": "A szervezőket a(z) $1 wikin állítsd be, ahol az eseményt létrehozták.",
+	"campaignevents-rest-get-registration-info-notparticipant": "Nem veszel részt ezen az eseményen.",
+	"campaignevents-rest-register-invalid-answer": "Érvénytelen válasz a(z) $1 kérdésre.",
+	"campaignevents-rest-register-for-event-nonlocal-error-message": "Az eseményre való regisztrációdat a(z) $1 wikin fejezd be, ahol az eseményt létrehozták.",
+	"campaignevents-rest-delete-event-nonlocal-error-message": "Az eseményre való regisztrációdat a(z) $1 wikin töröld, ahol az eseményt létrehozták.",
+	"campaignevents-rest-email-participants-nonlocal-error-message": "A résztvevőknek a(z) $1 wikin küldj e-mailt, ahol az eseményt létrehozták.",
+	"campaignevents-rest-contribution-not-found": "Nem létezik közreműködés ezzel az azonosítóval.",
+	"campaignevents-rest-delete-contribution-permission-denied": "Nincs jogosultságod ennek a közreműködésnek a törléséhez."
 }
