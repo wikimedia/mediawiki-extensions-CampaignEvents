@@ -7,7 +7,7 @@
 		]
 	},
 	"campaignevents-desc": "Tədbir təşkilatçıları və iştirakçıları üçün funksiyalar təqdim edir.",
-	"nstab-event": "Tədbir səhifəsi",
+	"nstab-event": "Tədbir",
 	"group-event-organizer": "Tədbir təşkilatçıları",
 	"group-event-organizer-member": "{{GENDER:$1|tədbir təşkilatçısı}}",
 	"grouppage-event-organizer": "{{ns:project}}:Tədbir təşkilatçıları",
