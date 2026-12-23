@@ -23,6 +23,14 @@
 	"campaignevents-rest-register-for-event-nonlocal-error-message": "Completa la tua registrazione all'evento su $1, il wiki dove l'evento è stato creato.",
 	"campaignevents-rest-delete-event-nonlocal-error-message": "Cancella la tua registrazione all'evento su $1, il wiki dove l'evento è stato creato.",
 	"campaignevents-rest-email-participants-nonlocal-error-message": "Scrivi una email ai partecipanti su $1, il wiki dove l'evento è stato creato.",
+	"campaignevents-rest-contribution-not-found": "Non esistono contributi con questo ID.",
+	"campaignevents-rest-param-desc-event-page": "Titolo della pagina per questo evento sul wiki locale.",
+	"campaignevents-rest-param-desc-meeting-url": "URL per l'evento online. Visibile solo agli organizzatori e partecipanti con le autorizzazioni appropriate.",
+	"campaignevents-rest-param-desc-meeting-country-code": "Codice CLDR del Paese per il luogo dell'incontro in presenza.",
+	"campaignevents-rest-param-desc-meeting-address": "Indirizzo stradale del luogo dell'evento in presenza.",
+	"campaignevents-rest-param-desc-chat-url": "URL della chat dell'evento. Visibile solo agli organizzatori e partecipanti con le autorizzazioni appropriate.",
+	"campaignevents-rest-param-desc-is-test-event": "Indica se si tratta di un evento di prova. Gli eventi di prova sono esclusi dalle statistiche.",
+	"campaignevents-rest-param-desc-tracks-contributions": "Indica se questo evento tiene traccia dei contributi realizzati durante l'evento stesso.",
 	"campaignevents-rest-response-400": "La richiesta contiene parametri non validi.",
 	"campaignevents-rest-response-404-user-not-found": "L'utente indicato non esiste."
 }
