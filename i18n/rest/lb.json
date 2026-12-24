@@ -21,5 +21,6 @@
 	"campaignevents-rest-param-desc-revid": "Versiouns-ID op der Zil-Wiki.",
 	"campaignevents-rest-param-desc-worklist-title": "Titel vun der Aarbechtslëschtesäit. Muss eng lokal Säit sinn.",
 	"campaignevents-rest-response-worklist-updated": "Aarbechtslëschtesäiten aktualiséiert.",
-	"campaignevents-rest-update-registration-desc": "Aktualiséiert eng besteeënd Umeldung fir en Evenement. Den authentifizéierte Benotzer muss en Organisateur vum Evenement sinn oder déi entspriechend Rechter hunn."
+	"campaignevents-rest-update-registration-desc": "Aktualiséiert eng besteeënd Umeldung fir en Evenement. Den authentifizéierte Benotzer muss en Organisateur vum Evenement sinn oder déi entspriechend Rechter hunn.",
+	"campaignevents-rest-get-worklist-param-desc-limit": "Maximal Zuel vu Säite fir zeréckzeginn."
 }
