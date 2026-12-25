@@ -1,0 +1,26 @@
+{
+	"@metadata": {
+		"authors": [
+			"Tauqeerkhansurani"
+		]
+	},
+	"campaignevents-rest-event-not-found": "ایں ID نال کوئی واقعہ کائنی۔",
+	"campaignevents-rest-enable-registration-permission-denied": "تساکوں واقعہ رجسٹریشن فعال کرݨ دی اجازت کائنی۔",
+	"campaignevents-rest-edit-page-nonlocal": "ایہ واقعہ رجسٹریشن ہیٹھ آلی وکی تے فعال تھئی ہئی تے اتھاں ترمیم تھیوݨی چاہیدی اے: $1۔",
+	"campaignevents-rest-delete-already-deleted": "ایہ واقعہ رجسٹریشن پہلاں ای حذف شدہ اے۔",
+	"campaignevents-rest-user-not-found": "ایں مرکزی ID نال کوئی صارف کائنی۔",
+	"campaignevents-rest-get-registration-deleted": "ایہ واقعہ رجسٹریشن حذف تھی ڳئی۔",
+	"campaignevents-rest-remove-participants-invalid-users-ids": "پیرامیٹر 'user_ids' صارف شناختاں دی صف ہووݨی چاہیدی ہے، یا null (سارے صارف ہٹاوݨ کیتے)",
+	"campaignevents-rest-remove-participants-nonlocal-error-message": "مہربانی کر تے شرکاء کوں $1 تے ہٹاؤ، او وکی جتھاں تقریب بݨائی ڳئی ہئی۔",
+	"campaignevents-rest-list-participants-empty-filter": "صارف ناں فلٹر، جے ݙتا ڳیا ہووے، ہک ایجھی سٹرنگ ہووݨی چاہیدی ہے جیہڑی خالی کائنی ہووے۔",
+	"campaignevents-rest-list-participants-cannot-see-private": "تساں ایں تقریب کیتے نجی طور تے رجسٹر تھیوݨ آلے شرکاء کوں ݙیکھݨ دے مجاز کائنی۔",
+	"campaignevents-rest-set-organizers-empty-list": "<var>organizer_usernames</var> صارف ناواں دی صف ہووݨی چاہیدی ہے تے خالی کائنی تھی سڳدی",
+	"campaignevents-rest-set-organizers-nonlocal-error-message": "مہربانی کر تے منتظمین کوں $1 تے مقرر کرو، او وکی جتھاں تقریب بݨائی ڳئی ہئی۔",
+	"campaignevents-rest-get-registration-info-notparticipant": "تساں ایں تقریب وچ حصہ کائنی گھندے پئے۔",
+	"campaignevents-rest-register-invalid-answer": "سوال $1 دا غلط جواب",
+	"campaignevents-rest-register-for-event-nonlocal-error-message": "مہربانی کر تے اپݨی تقریب رجسٹریشن $1 تے مکمل کرو، او وکی جتھاں تقریب بݨائی ڳئی ہئی۔",
+	"campaignevents-rest-delete-event-nonlocal-error-message": "مہربانی کر تے اپݨی تقریب رجسٹریشن $1 توں حذف کرو، او وکی جتھاں تقریب بݨائی ڳئی ہئی۔",
+	"campaignevents-rest-email-participants-nonlocal-error-message": "مہربانی کر تے شرکاء کوں $1 تے ای میل کرو، او وکی جتھاں تقریب بݨائی ڳئی ہئی۔",
+	"campaignevents-rest-contribution-not-found": "ایں شناخت نال کوئی شراکت کائنی۔",
+	"campaignevents-rest-delete-contribution-permission-denied": "تساں کوں ایہہ شراکت حذف کرݨ دی اجازت کائنی۔"
+}
