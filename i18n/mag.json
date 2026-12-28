@@ -4,5 +4,19 @@
 			"ऐक्टिवेटेड्"
 		]
 	},
+	"enableeventregistration": "कार्यक्रम पञ्जीकरण सक्षम करथिन",
+	"editeventregistration": "कार्यक्रम पञ्जीकरण सम्पादित करथिन",
+	"campaignevents-edit-form-details-label": "कार्यक्रम विवरण",
+	"campaignevents-edit-form-details-subtitle": "अपनेद्वारा आयोजित कार्यक्रमके बारेमे सामान्य जानकारी प्रदान करथिन",
+	"campaignevents-edit-form-impact-statistics-label": "प्रभाव साङ्ख्यिकी",
+	"campaignevents-edit-field-page": "कार्यक्रम पन्ना",
+	"campaignevents-edit-field-page-help": "कार्यक्रम पन्ना पर अपनेके कार्यक्रमके बारेमे जानकारी होव हे । लोग कार्यक्रम पन्ना पर प्रतिभागीके रूपमे पञ्जीकृत कर सक हथिन ।",
+	"campaignevents-edit-field-event-status": "कार्यक्रम स्थिति",
+	"campaignevents-edit-field-status-open": "खुलल",
+	"campaignevents-edit-field-status-closed": "बन्द",
+	"campaignevents-edit-field-timezone": "समयक्षेत्र",
+	"campaignevents-edit-field-start": "आरम्भके समय",
+	"campaignevents-edit-field-end": "समाप्तिके समय",
+	"campaignevents-edit-field-organizers": "आयोजक",
 	"campaignevents-allevents-tab-events-heading": "आयोजन"
 }
