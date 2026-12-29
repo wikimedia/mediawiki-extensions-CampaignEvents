@@ -42,8 +42,6 @@ class EventStore implements IEventStore, IEventLookup {
 		EventRegistration::PARTICIPATION_OPTION_ONLINE => 2,
 	];
 
-	private const PAGE_EVENT_CACHE_TTL = 1 * WANObjectCache::TTL_WEEK;
-
 	/**
 	 * @var array<int,ExistingEventRegistration> Cache of stored registrations, keyed by ID.
 	 */
@@ -105,19 +103,21 @@ class EventStore implements IEventStore, IEventLookup {
 			return $this->loadEventFromDB( $page, $readFlags );
 		}
 
-		$cachedEventEncoded = $this->wanCache->getWithSetCallback(
-			$this->makePageEventCacheKey( $page ),
-			self::PAGE_EVENT_CACHE_TTL,
-			function () use ( $page, $readFlags ): ?string {
-				try {
-					$event = $this->loadEventFromDB( $page, $readFlags );
-					return $this->jsonCodec->toJsonString( $event );
-				} catch ( EventNotFoundException ) {
-					return null;
-				}
-			},
-			[ 'version' => 8 ]
-		);
+		$callback = function () use ( $page, $readFlags ): ?string {
+			try {
+				$event = $this->loadEventFromDB( $page, $readFlags );
+				return $this->jsonCodec->toJsonString( $event );
+			} catch ( EventNotFoundException ) {
+				return null;
+			}
+		};
+
+		$cachedEventEncoded = $this->wanCache->buildGetWithSetCallback()
+			->rawKey( $this->makePageEventCacheKey( $page ) )
+			->keepForAWeek()
+			->valueVersion( 8 )
+			->callback( $callback )
+			->fetch();
 
 		if ( $cachedEventEncoded === null ) {
 			throw new EventNotFoundException(

@@ -368,30 +368,32 @@ class EventContributionStore {
 	public function tryAcquireInsertionLock( string $wikiID, int $revisionID, int $eventID ): ?int {
 		$fname = __METHOD__;
 		$newlyAcquired = false;
-		$previousEventID = $this->wanCache->getWithSetCallback(
-			$this->makeInsertionLockKey( $wikiID, $revisionID ),
-			WANObjectCache::TTL_HOUR,
-			function () use ( $wikiID, $revisionID, $eventID, $fname, &$newlyAcquired ): int {
-				// If no lock is set, check the database.
-				$dbr = $this->dbHelper->getReplicaConnection();
-				$storedEventID = $dbr->newSelectQueryBuilder()
-					->select( 'cec_event_id' )
-					->from( 'ce_event_contributions' )
-					->where( [
-						'cec_wiki' => $wikiID,
-						'cec_revision_id' => $revisionID,
-					] )
-					->caller( $fname )
-					->fetchField();
-				// Return (and cache) the stored ID if set...
-				if ( $storedEventID !== false ) {
-					return (int)$storedEventID;
-				}
-				// Otherwise, acquire the lock now for the given event
-				$newlyAcquired = true;
-				return $eventID;
+		$callback = function () use ( $wikiID, $revisionID, $eventID, $fname, &$newlyAcquired ): int {
+			// If no lock is set, check the database.
+			$dbr = $this->dbHelper->getReplicaConnection();
+			$storedEventID = $dbr->newSelectQueryBuilder()
+				->select( 'cec_event_id' )
+				->from( 'ce_event_contributions' )
+				->where( [
+					'cec_wiki' => $wikiID,
+					'cec_revision_id' => $revisionID,
+				] )
+				->caller( $fname )
+				->fetchField();
+			// Return (and cache) the stored ID if set...
+			if ( $storedEventID !== false ) {
+				return (int)$storedEventID;
 			}
-		);
+			// Otherwise, acquire the lock now for the given event
+			$newlyAcquired = true;
+			return $eventID;
+		};
+
+		$previousEventID = $this->wanCache->buildGetWithSetCallback()
+			->globalKey( 'CampaignEvents-contribution-insert', $wikiID, $revisionID )
+			->keepForAnHour()
+			->callback( $callback )
+			->fetch();
 
 		// Note, it's important that we return null for a newly-acquired lock, as otherwise callers would
 		// have no way to distinguish between lock acquired, and the revision being already associated with
@@ -400,11 +402,9 @@ class EventContributionStore {
 	}
 
 	public function clearInsertionLock( string $wikiID, int $revisionID ): void {
-		$this->wanCache->delete( $this->makeInsertionLockKey( $wikiID, $revisionID ) );
-	}
-
-	private function makeInsertionLockKey( string $wikiID, int $revisionID ): string {
-		return $this->wanCache->makeGlobalKey( 'CampaignEvents-contribution-insert', $wikiID, $revisionID );
+		$this->wanCache->delete(
+			$this->wanCache->makeGlobalKey( 'CampaignEvents-contribution-insert', $wikiID, $revisionID )
+		);
 	}
 
 	/**

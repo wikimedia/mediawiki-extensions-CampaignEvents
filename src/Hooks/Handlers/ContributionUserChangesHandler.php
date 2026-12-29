@@ -158,35 +158,36 @@ class ContributionUserChangesHandler implements
 			return;
 		}
 
+		$callback = function () use ( $centralUser, $new ): int {
+			$jobs = [];
+			if ( $this->eventContributionStore->hasContributionsFromUser( $centralUser ) ) {
+				$jobs[] = new UpdateUserContributionRecordsJob( [
+					'type' => UpdateUserContributionRecordsJob::TYPE_RENAME,
+					'userID' => $centralUser->getCentralID(),
+					'newName' => $new,
+				] );
+			}
+			if ( $this->worklistSecondaryStore->hasWorklistsFromCreator( $centralUser ) ) {
+				$jobs[] = new UpdateUserWorklistRecordsJob( [
+					'type' => UpdateUserWorklistRecordsJob::TYPE_RENAME,
+					'userID' => $centralUser->getCentralID(),
+					'newName' => $new,
+				] );
+			}
+			$this->jobQueueGroup->push( $jobs );
+			return 1;
+		};
+
 		// Use a global cached flag to tell if it's a global rename that we already handled on a different wiki,
 		// in which case we don't need to do anything.
-		$checkKey = $this->wanCache->makeGlobalKey(
-			'CampaignEvents-ContributionsRename',
-			$centralUser->getCentralID(),
-			$new
-		);
-		$this->wanCache->getWithSetCallback(
-			$checkKey,
-			WANObjectCache::TTL_WEEK,
-			function () use ( $centralUser, $new ): int {
-				$jobs = [];
-				if ( $this->eventContributionStore->hasContributionsFromUser( $centralUser ) ) {
-					$jobs[] = new UpdateUserContributionRecordsJob( [
-						'type' => UpdateUserContributionRecordsJob::TYPE_RENAME,
-						'userID' => $centralUser->getCentralID(),
-						'newName' => $new,
-					] );
-				}
-				if ( $this->worklistSecondaryStore->hasWorklistsFromCreator( $centralUser ) ) {
-					$jobs[] = new UpdateUserWorklistRecordsJob( [
-						'type' => UpdateUserWorklistRecordsJob::TYPE_RENAME,
-						'userID' => $centralUser->getCentralID(),
-						'newName' => $new,
-					] );
-				}
-				$this->jobQueueGroup->push( $jobs );
-				return 1;
-			}
-		);
+		$this->wanCache->buildGetWithSetCallback()
+			->globalKey(
+				'CampaignEvents-ContributionsRename',
+				$centralUser->getCentralID(),
+				$new
+			)
+			->keepForAWeek()
+			->callback( $callback )
+			->fetch();
 	}
 }

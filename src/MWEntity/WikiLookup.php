@@ -69,12 +69,14 @@ class WikiLookup {
 	 * in multiselect widgets.
 	 */
 	public function getListForSelect(): array {
-		return $this->cache->getWithSetCallback(
-			$this->cache->makeGlobalKey( 'CampaignEvents-SelectWikiList', $this->languageCode ),
-			WANObjectCache::TTL_HOUR,
-			/** @return array<string,string> */
-			fn (): array => $this->computeListForSelect()
-		);
+		/** @return array<string,string> */
+		$callback = fn (): array => $this->computeListForSelect();
+
+		return $this->cache->buildGetWithSetCallback()
+			->globalKey( 'CampaignEvents-SelectWikiList', $this->languageCode )
+			->keepForAnHour()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/** @return array<string,string> */
@@ -94,12 +96,14 @@ class WikiLookup {
 	 * @return array<string,string> Maps wiki IDs to raw names, needs escaping before use in HTML.
 	 */
 	public function getAllLocalizedNames(): array {
-		return $this->cache->getWithSetCallback(
-			$this->cache->makeGlobalKey( 'CampaignEvents-AllWikisLocalizedNames', $this->languageCode ),
-			WANObjectCache::TTL_HOUR,
-			/** @return array<string,string> */
-			fn (): array => $this->getLocalizedNames( $this->getAllWikis() )
-		);
+		/** @return array<string,string> */
+		$callback = fn (): array => $this->getLocalizedNames( $this->getAllWikis() );
+
+		return $this->cache->buildGetWithSetCallback()
+			->globalKey( 'CampaignEvents-AllWikisLocalizedNames', $this->languageCode )
+			->keepForAnHour()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
@@ -128,12 +132,14 @@ class WikiLookup {
 	 * @return array<string,string|null> Maps wiki IDs to URLs, or null where the wiki is unknown
 	 */
 	public function getAllApiUrls( string $defaultScriptPath ): array {
-		return $this->cache->getWithSetCallback(
-			$this->cache->makeGlobalKey( 'CampaignEvents-AllWikisApiUrls', $defaultScriptPath ),
-			WANObjectCache::TTL_HOUR,
-			/** @return array<string,string|null> */
-			fn (): array => $this->getApiUrls( $this->getAllWikis(), $defaultScriptPath )
-		);
+		/** @return array<string,string|null> */
+		$callback = fn (): array => $this->getApiUrls( $this->getAllWikis(), $defaultScriptPath );
+
+		return $this->cache->buildGetWithSetCallback()
+			->globalKey( 'CampaignEvents-AllWikisApiUrls', $defaultScriptPath )
+			->keepForAnHour()
+			->callback( $callback )
+			->fetch();
 	}
 
 	/**
