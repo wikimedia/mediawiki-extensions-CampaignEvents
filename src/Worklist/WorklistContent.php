@@ -6,8 +6,8 @@ namespace MediaWiki\Extension\CampaignEvents\Worklist;
 
 use MediaWiki\Content\JsonContent;
 use MediaWiki\Extension\CampaignEvents\CampaignEventsServices;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Message\Message;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\Title;
 use MediaWiki\WikiMap\WikiMap;

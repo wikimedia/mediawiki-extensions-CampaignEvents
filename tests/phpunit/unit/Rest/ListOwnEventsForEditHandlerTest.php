@@ -11,10 +11,10 @@ use MediaWiki\Extension\CampaignEvents\MWEntity\CampaignsCentralUserLookup;
 use MediaWiki\Extension\CampaignEvents\MWEntity\UserNotGlobalException;
 use MediaWiki\Extension\CampaignEvents\Rest\ListOwnEventsForEditHandler;
 use MediaWiki\Extension\CampaignEvents\Worklist\WorklistEventsStore;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Rest\Handler;
 use MediaWiki\Rest\RequestData;
 use MediaWiki\Tests\Rest\Handler\HandlerTestTrait;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\TitleFormatter;
 use MediaWikiUnitTestCase;
 

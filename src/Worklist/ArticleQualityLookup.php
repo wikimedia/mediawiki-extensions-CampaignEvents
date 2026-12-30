@@ -6,10 +6,10 @@ namespace MediaWiki\Extension\CampaignEvents\Worklist;
 
 use JsonException;
 use MediaWiki\Http\HttpRequestFactory;
-use MediaWiki\Linker\LinkTarget;
 use MediaWiki\Page\PageIdentity;
 use MediaWiki\Page\PageStoreFactory;
 use MediaWiki\Site\SiteLookup;
+use MediaWiki\Title\LinkTarget;
 use MediaWiki\Title\MalformedTitleException;
 use MediaWiki\Title\TitleParser;
 use Psr\Log\LoggerInterface;
