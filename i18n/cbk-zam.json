@@ -472,7 +472,7 @@
 	"campaignevents-generateinvitationlist-event-page-field-placeholder": "{{ns:Event}}:Event de mio",
 	"campaignevents-generateinvitationlist-article-list-field-label": "Lista del articulo",
 	"campaignevents-generateinvitationlist-article-list-field-placeholder": "Sol \nLuna\nCasa",
-	"campaignevents-generateinvitationlist-article-list-field-help": "Pone el maga nombre hasta $1 {{PLURAL:$1|articulo|maga articulo}} que ta'n cover con el maga tema del de tuyo event. Cada articulo debe na un nuevo linea. Despues, un lista de maga contributor el man generate base na maga articulo ya aumenta tu.",
+	"campaignevents-generateinvitationlist-article-list-field-help": "Pone el maga nombre hasta $1 {{PLURAL:$1|articulo|maga articulo}} que ta'n cover con el maga tema del de tuyo evento. Cada articulo debe na un nuevo linea. Despues, un lista de maga contributor el genera base na maga articulo ya aumenta tu.",
 	"campaignevents-generateinvitationlist-submit-button-text": "Hace generate",
 	"campaignevents-invitation-list-disabled": "Este wiki no hay abierto maga lista de invitacion.",
 	"campaignevents-invitation-list-not-allowed": "Hende tu puede usa maga lista de invitacion.",
