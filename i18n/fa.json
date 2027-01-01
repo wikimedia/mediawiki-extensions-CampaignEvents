@@ -338,6 +338,7 @@
 	"campaignevents-event-details-worklist-add-dialog-submit": "افزودن",
 	"campaignevents-event-details-worklist-add-dialog-success": "{{PLURAL:$1|مقاله|مقاله‌ها}} به فهرست کار افزوده {{PLURAL:$1|شد|شدند}}. {{PLURAL:$1|یک مقالهٔ|مقاله‌های}} تازه تا چند ثانیهٔ دیگر نمایش داده {{PLURAL:$1|خواهد|خواهند}} شد.",
 	"campaignevents-event-details-worklist-add-dialog-error": "ناتوان از افزودن مقاله‌ها به فهرست کار: $1",
+	"campaignevents-event-details-worklist-previous-page": "پپیشین",
 	"campaignevents-worklist-table-header": "فهرست کار",
 	"campaignevents-worklist-table-article-column-header": "صفحه",
 	"campaignevents-worklist-table-wiki-column-header": "ویکی",
